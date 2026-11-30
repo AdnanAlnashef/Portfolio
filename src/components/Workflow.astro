@@ -1,0 +1,37 @@
+---
+import { introduction, workflow, type Language } from '../data/profile';
+import '../styles/workflow.css';
+
+interface Props { language: Language }
+const { language } = Astro.props;
+const icons = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'workflow/';
+---
+<section class="workflow" aria-labelledby="workflow-title">
+  <h2 id="workflow-title">{introduction[language].workflow}</h2>
+  <div class="scene" data-workflow>
+    <svg class="route" aria-hidden="true" focusable="false">
+      <polyline class="wire"></polyline>
+      <polyline class="trail"></polyline>
+      <g class="traveller" visibility="hidden">
+        <circle class="glow" r="8"></circle>
+        <circle class="signal" r="3.7"></circle>
+      </g>
+    </svg>
+    <ol class="stations">
+      {workflow.map((stage, i) => (
+        <li>
+          <button type="button" class="station" aria-current={i === 0 ? 'step' : undefined} disabled>
+            <span class="artbox"><img class="art" src={icons + stage.key + '.svg'} alt="" width="96" height="96" draggable="false" /></span>
+            <span class="port" aria-hidden="true"></span>
+            <span class="stage-name">{stage[language]}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+    <span class="sr-only" role="status"></span>
+  </div>
+</section>
+
+<script>
+  import '../scripts/workflow.js';
+</script>

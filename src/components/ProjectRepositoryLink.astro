@@ -1,0 +1,48 @@
+---
+import RepositoryMark from '../assets/icons/repository-mark.svg';
+import type { Language } from '../data/profile';
+import type { PortfolioProject } from '../data/projects';
+
+interface Props {
+  project: PortfolioProject;
+  language: Language;
+}
+
+const { project, language } = Astro.props;
+const label = language === 'ar'
+  ? `عرض كود ${project.name.ar} على GitHub`
+  : `View the source code for ${project.name.en} on GitHub`;
+---
+
+<a class="repository-link" href={project.github} aria-label={label} dir="ltr">
+  <RepositoryMark width="33" height="25" aria-hidden="true" focusable="false" />
+  <span lang="en">GitHub</span>
+</a>
+
+<style>
+  .repository-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .65rem;
+    min-block-size: 2.9rem;
+    padding: .45rem .9rem;
+    border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+    border-radius: .65rem;
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: .97rem;
+    line-height: 1.25;
+    font-weight: 620;
+  }
+  .repository-link svg { flex: none; }
+  .repository-link:hover, .repository-link:focus-visible {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  }
+  .repository-link:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+</style>

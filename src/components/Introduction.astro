@@ -1,0 +1,184 @@
+---
+import { Image, getImage } from 'astro:assets';
+import portrait from '../assets/portrait/adnan-alnashef.webp';
+import { employment, introduction, profile, type Language } from '../data/profile';
+import { contactLinks, githubUsername } from '../data/contact';
+import { basePath as base, localePaths as routes } from '../data/site';
+import Workflow from './Workflow.astro';
+import Experience from './Experience.astro';
+import Projects from './Projects.astro';
+import Skills from './Skills.astro';
+import Education from './Education.astro';
+import Contact from './Contact.astro';
+import '../styles/site.css';
+
+interface Props { language: Language }
+const { language } = Astro.props;
+const t = introduction[language];
+const arabic = language === 'ar';
+const other = arabic ? 'en' : 'ar';
+const name = profile.name[language];
+const alternateName = profile.name[other];
+const description = t.description;
+const [beforeFramework, afterFramework] = t.statement.split('.NET');
+const canonical = new URL(routes[language], Astro.site);
+const homepage = new URL(routes.ar, Astro.site);
+const sharePortrait = await getImage({ src: portrait, width: 800, format: 'webp', quality: 86 });
+const imageUrl = new URL(sharePortrait.src, Astro.site).href;
+const person = {
+  '@type': 'Person',
+  '@id': new URL('#person-name', homepage).href,
+  name,
+  alternateName: [alternateName, githubUsername],
+  jobTitle: t.role,
+  description,
+  image: imageUrl,
+  worksFor: {
+    '@type': 'GovernmentOrganization',
+    name: employment[language].organization,
+    alternateName: employment[other].organization,
+    url: employment.website,
+  },
+  url: homepage.href,
+  sameAs: contactLinks.filter(link => link.id !== 'email').map(link => link.href),
+  knowsAbout: ['.NET', ...profile.architecture, ...profile.technologies],
+};
+const profilePage = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': canonical.href,
+  url: canonical.href,
+  name: t.title,
+  inLanguage: language,
+  mainEntity: person,
+};
+---
+<!doctype html>
+<html lang={language} dir={arabic ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{t.title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={name} />
+    <link rel="icon" href={base + 'favicon.svg'} type="image/svg+xml" sizes="any" />
+    <link rel="preload" href={base + 'fonts/Alexandria.ttf'} as="font" type="font/ttf" crossorigin="anonymous" />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="alternate" hreflang="ar" href={homepage.href} />
+    <link rel="alternate" hreflang="en" href={new URL(routes.en, Astro.site).href} />
+    <link rel="alternate" hreflang="x-default" href={homepage.href} />
+    <script type="application/ld+json" set:html={JSON.stringify(profilePage)}></script>
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('adnan-theme');
+          if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="shell masthead">
+      <a class="brand" href={routes[language]} aria-label={name + ' · ' + t.home}>
+        <img src={base + 'adnan-braces.svg'} width="66" height="44" alt="" />
+      </a>
+      <nav class="controls" aria-label={t.controls}>
+        <a class="language-control" href={routes[other]} hreflang={other} lang={other}
+          dir={arabic ? 'ltr' : 'rtl'} aria-label={t.switchLanguage}>
+          {arabic ? 'English' : 'العربية'}
+        </a>
+        <span class="control-divider" aria-hidden="true"></span>
+        <button class="theme-control" type="button" data-theme-toggle disabled
+          data-use-dark={t.useDark} data-use-light={t.useLight} aria-label={t.dark} aria-pressed="false">
+          <span class="mode-symbol" aria-hidden="true"></span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro shell" aria-labelledby="person-name">
+        <div class="hero-layout">
+          <div class="hero-copy" dir={arabic ? 'rtl' : 'ltr'}>
+            <p class="alternate-name"><bdi lang={other} dir={arabic ? 'ltr' : 'rtl'}>{alternateName}</bdi></p>
+            <h1 id="person-name">{name}</h1>
+            <p class="statement">{beforeFramework}<bdi lang="en" dir="ltr">.NET</bdi>{afterFramework}</p>
+            <p class="hero-location">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="1.8" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M19.2 9.7c0 5.1-7.2 11.5-7.2 11.5S4.8 14.8 4.8 9.7a7.2 7.2 0 1 1 14.4 0Z" />
+                <circle cx="12" cy="9.7" r="2.4" />
+              </svg>
+              <span>{t.location}</span>
+            </p>
+            <a class="projects-button" href="#projects">
+              <span>{t.projects}</span><span class="projects-glyph" aria-hidden="true"></span>
+            </a>
+          </div>
+          <figure class="portrait">
+            <div class="portrait-plate" aria-hidden="true">
+              <i class="contour contour-outer"></i><i class="contour contour-inner"></i>
+              <i class="ruled-arc"></i>
+            </div>
+            <Image src={portrait} alt={name} widths={[256, 384, 512, 640, 800, 1024]} width={800}
+              sizes="(max-width: 700px) min(68vw, 304px), (max-width: 1320px) 38vw, 510px"
+              format="webp" quality={86} loading="eager" fetchpriority="high" class="portrait-image" />
+          </figure>
+        </div>
+        <Workflow language={language} />
+      </section>
+      <Experience language={language} />
+      <Projects language={language} />
+      <Skills language={language} />
+      <Education language={language} />
+      <Contact language={language} />
+    </main>
+    <footer class="site-footer shell">
+      <small><bdi dir="ltr">© 2026</bdi>{' '}{name}</small>
+    </footer>
+    <script>
+      const root = document.documentElement;
+      const languageLink = document.querySelector<HTMLAnchorElement>('.language-control');
+      if (languageLink) {
+        const keepSection = () => {
+          const hash = location.hash;
+          languageLink.hash = hash && document.getElementById(hash.slice(1)) ? hash : '';
+        };
+        keepSection();
+        window.addEventListener('hashchange', keepSection);
+        languageLink.addEventListener('focus', keepSection);
+        languageLink.addEventListener('pointerdown', keepSection);
+        languageLink.addEventListener('click', keepSection);
+      }
+      const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      if (button) {
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        let preferred = root.dataset.theme;
+        const display = () => {
+          const dark = preferred ? preferred === 'dark' : system.matches;
+          root.dataset.theme = dark ? 'dark' : 'light';
+          button.setAttribute('aria-pressed', String(dark));
+          button.title = (dark ? button.dataset.useLight : button.dataset.useDark) || '';
+        };
+        display();
+        button.disabled = false;
+        button.addEventListener('click', () => {
+          preferred = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem('adnan-theme', preferred); } catch {}
+          display();
+        });
+        system.addEventListener('change', display);
+        window.addEventListener('storage', event => {
+          if (event.key !== null && event.key !== 'adnan-theme') return;
+          preferred = event.newValue === 'dark' || event.newValue === 'light' ? event.newValue : undefined;
+          display();
+        });
+      }
+    </script>
+  </body>
+</html>

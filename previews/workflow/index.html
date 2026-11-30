@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>مسار العمل · عدنان الناشف</title>
+  <link rel="icon" href="./icons/design.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/Alexandria.ttf" as="font" type="font/ttf" crossorigin>
+  <script>
+    try {
+      const saved = localStorage.getItem('adnan-workflow-theme');
+      if (saved === 'dark' || saved === 'light') document.documentElement.dataset.theme = saved;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./workflow.css">
+  <script defer src="./workflow.js"></script>
+</head>
+<body>
+  <main class="review">
+    <header class="review-header">
+      <h1 id="flow-title">مسار العمل</h1>
+      <div class="view-tools interactive" role="group" aria-label="خيارات المعاينة" id="view-tools">
+        <button class="language" id="language" type="button" lang="en" dir="ltr" aria-label="View in English">English</button>
+        <span class="divider" aria-hidden="true"></span>
+        <button class="theme" id="theme" type="button" aria-label="الوضع الداكن" aria-pressed="false">
+          <span class="mode-symbol" aria-hidden="true"></span>
+        </button>
+      </div>
+    </header>
+
+    <section class="scene" aria-labelledby="flow-title">
+      <svg class="route" aria-hidden="true" focusable="false">
+        <polyline class="wire" points=""></polyline>
+        <polyline class="trail" points=""></polyline>
+        <g class="traveller" visibility="hidden">
+          <circle class="glow" r="8"></circle>
+          <circle class="signal" r="3.7"></circle>
+        </g>
+      </svg>
+      <ol class="stations">
+        <li>
+          <button type="button" class="station" data-key="analysis" data-ar="التحليل" data-en="Analysis" aria-current="step">
+            <span class="artbox"><img class="art" src="./icons/analysis.svg" width="96" height="96" alt="" draggable="false"></span>
+            <span class="port" aria-hidden="true"></span>
+            <span class="stage-name">التحليل</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="station" data-key="design" data-ar="التصميم" data-en="Design">
+            <span class="artbox"><img class="art" src="./icons/design.svg" width="96" height="96" alt="" draggable="false"></span>
+            <span class="port" aria-hidden="true"></span>
+            <span class="stage-name">التصميم</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="station" data-key="implementation" data-ar="التنفيذ" data-en="Implementation">
+            <span class="artbox"><img class="art" src="./icons/implementation.svg" width="96" height="96" alt="" draggable="false"></span>
+            <span class="port" aria-hidden="true"></span>
+            <span class="stage-name">التنفيذ</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="station" data-key="testing" data-ar="الاختبار" data-en="Testing">
+            <span class="artbox"><img class="art" src="./icons/testing.svg" width="96" height="96" alt="" draggable="false"></span>
+            <span class="port" aria-hidden="true"></span>
+            <span class="stage-name">الاختبار</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="station" data-key="deployment" data-ar="النشر" data-en="Deployment">
+            <span class="artbox"><img class="art" src="./icons/deployment.svg" width="96" height="96" alt="" draggable="false"></span>
+            <span class="port" aria-hidden="true"></span>
+            <span class="stage-name">النشر</span>
+          </button>
+        </li>
+      </ol>
+    </section>
+
+    <p class="hint interactive" id="hint">اختر أيقونة للانتقال إلى مرحلتها.</p>
+    <span class="sr-only" id="announcement" role="status"></span>
+  </main>
+  <noscript><style>.interactive{display:none}</style></noscript>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="title">
+  <title id="title">الاختبار · Testing</title>
+  <style>
+    .art { --ink:#192724;--paper:#FFFFFF;--tint:#D3E4DE;--shade:#A8C8BF;--muted:#53635F;--accent:#0F6B60; fill:none; stroke:var(--ink); stroke-width:2.15; stroke-linecap:round; stroke-linejoin:round; }
+    @media (prefers-color-scheme:dark) { .art { --ink:#F0F5F3;--paper:#202A2B;--tint:#314941;--shade:#41635A;--muted:#A9BBB5;--accent:#76D8C4; } }
+    #light:target~.art, #light-on:target~.art { --ink:#192724;--paper:#FFFFFF;--tint:#D3E4DE;--shade:#A8C8BF;--muted:#53635F;--accent:#0F6B60; }
+    #dark:target~.art, #dark-on:target~.art { --ink:#F0F5F3;--paper:#202A2B;--tint:#314941;--shade:#41635A;--muted:#A9BBB5;--accent:#76D8C4; }
+    .paper { fill:var(--paper); } .tint { fill:var(--tint); } .shade { fill:var(--shade); }
+    .accent-fill { fill:var(--accent); } .muted-fill { fill:var(--muted); } .no-stroke { stroke:none; }
+    .engrave { stroke:var(--ink); stroke-width:1.55; fill:none; }
+    .soft-line { stroke:var(--muted); stroke-width:1.45; fill:none; }
+    .accent-line { stroke:var(--accent); fill:none; } .fine { stroke-width:1.4; }
+    .code-line { stroke:var(--ink); stroke-width:3; }
+    @media (prefers-reduced-motion:no-preference) {
+      #dark-on:target~.art .gesture, #light-on:target~.art .gesture { animation:arrive .58s cubic-bezier(.22,.65,.35,1) both; }
+      @keyframes arrive { 0%{stroke-dasharray:1;stroke-dashoffset:1}80%,100%{stroke-dasharray:1;stroke-dashoffset:0} }
+    }
+  </style>
+  <g id="light"/><g id="dark"/><g id="light-on"/><g id="dark-on"/>
+  <g class="art">
+  <g transform="rotate(-7 48 48)">
+    <path class="shade" d="M40 18h18v20.5l18.3 31.1c3.1 5.5.8 10.9-5.2 11.2H28c-6.8 0-9.7-4.9-6.5-10.6L40 37.8Z"/>
+    <path class="paper" d="M36.5 16.5h18v20.8L73 69.1c2.7 4.7.2 8.9-5.2 8.9H24.5c-5.8 0-8.3-4.1-5.4-9.2l17.4-31.1Z"/>
+    <path class="tint" d="M29.2 51c6.6-3 11.2 4.9 19 3.3 5.9-1.1 7.7-5.5 13.9-4.1L73 69c2.6 4.8.4 9-5.2 9H24.5c-5.6 0-8.5-4.1-5.4-9.2Z"/>
+    <path class="paper" d="M33.2 15c0-2 4.8-3.8 12.1-3.8s12.1 1.8 12.1 3.8v4.2c0 2.3-5.4 3.8-12.1 3.8S33.2 21.5 33.2 19.2Z"/>
+    <path class="engrave" d="M33.5 15c1 2 5.9 3.4 11.8 3.4s10.6-1.2 11.7-3"/>
+    <path class="soft-line" d="M49 30.5h5.5m-5.5 6h5.5m-3.5 6h6"/>
+    <path class="accent-line gesture" d="m35.5 64.3 7.1 7.1 13.3-15.1" stroke-width="3.8" pathLength="1"/>
+    <path class="soft-line" d="m24.8 68.1 3.8-6.7"/>
+  </g>
+  </g>
+</svg>

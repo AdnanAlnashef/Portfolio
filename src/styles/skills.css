@@ -1,0 +1,175 @@
+.skills-section {
+  --skill-duration: 640ms;
+  --skill-ease: cubic-bezier(.22, .75, .23, 1);
+  --drawing: color-mix(in srgb, var(--accent) 7%, var(--page));
+  --edge: color-mix(in srgb, var(--accent) 52%, var(--ink));
+  --faint: color-mix(in srgb, var(--accent) 29%, var(--drawing));
+  --material: color-mix(in srgb, var(--accent) 9%, var(--surface));
+  --slope: color-mix(in srgb, var(--accent) 24%, var(--surface));
+  --depth: color-mix(in srgb, var(--accent) 39%, var(--surface));
+  container: skills / inline-size;
+  padding-block: clamp(.7rem, 2vw, 1.6rem) clamp(3rem, 6vw, 6rem);
+  scroll-margin-block-start: 1.5rem;
+}
+.skills-heading { display: flex; align-items: center; gap: clamp(.8rem, 2vw, 1.7rem); }
+.skills-heading h2 { font-size: clamp(1.85rem, 3.6vw, 3.2rem); font-weight: 660; line-height: 1.35; }
+.skills-heading::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+
+.skill-tabs {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-block: clamp(1.1rem, 2.4cqi, 2rem) clamp(1.2rem, 2.8cqi, 2.25rem);
+}
+.skill-tabs a {
+  position: relative; min-block-size: 2.85rem; display: grid; place-items: center;
+  padding: .65rem .4rem; border-block-end: 1px solid var(--rule); text-align: center;
+  color: var(--muted); font-size: clamp(.9rem, 1.6cqi, 1rem); line-height: 1.55; font-weight: 530;
+  transition: background-color .18s ease, color .18s ease;
+}
+.skill-tabs a::after {
+  content: ''; position: absolute; inset-inline: .55rem; inset-block-end: -1px; height: 2px;
+  background: var(--accent); transform: scaleX(0); transition: transform .28s var(--skill-ease);
+}
+.skill-tabs a:is(:hover, [aria-selected='true']) {
+  background: color-mix(in srgb, var(--accent) 6%, var(--page)); color: var(--accent);
+}
+.skill-tabs a[aria-selected='true']::after { transform: scaleX(1); }
+.skill-tabs a:focus-visible { z-index: 1; outline-offset: -3px; }
+
+.skill-layout { display: grid; gap: clamp(1.2rem, 3.2cqi, 2.6rem); }
+.skill-panel { min-width: 0; scroll-margin-block-start: 1.5rem; }
+.skill-panel[hidden], .skill-figure [hidden] { display: none; }
+.skill-story h3:focus-visible { outline: 2px solid var(--accent); outline-offset: .25rem; }
+.skill-story { max-inline-size: 35rem; min-width: 0; align-self: center; }
+.skill-story h3 {
+  margin: 0 0 .65rem; color: var(--ink); font-size: clamp(1.65rem, 3.65cqi, 3.1rem);
+  font-weight: 630; line-height: 1.35; text-wrap: balance;
+}
+.skill-story p { color: var(--muted); font-size: clamp(1rem, 1.7cqi, 1.2rem); line-height: 1.85; text-wrap: pretty; }
+:lang(en).skill-story h3 { letter-spacing: -.045em; }
+:lang(en).skill-story p { line-height: 1.65; }
+.skill-technologies {
+  display: flex; flex-wrap: wrap; gap: .3rem 1rem; padding: 0; margin: 1.1rem 0 0; list-style: none;
+  color: var(--accent); font-size: .9rem; line-height: 1.65; font-weight: 560;
+}
+.skill-story:dir(rtl) .skill-technologies { justify-content: flex-end; }
+.skill-technologies li { position: relative; }
+.skill-technologies li + li::before {
+  content: ''; position: absolute; top: .8em; left: -.6rem; width: .18rem; height: .18rem;
+  border-radius: 50%; background: currentColor; opacity: .65;
+}
+.skill-details {
+  min-width: 0; margin: 1.25rem 0 0; padding-block-start: clamp(1.1rem, 2.2cqi, 1.7rem);
+  border-block-start: 1px solid var(--rule); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.9rem, 1.5cqi, 1.3rem) clamp(1.5rem, 5cqi, 4rem);
+}
+.skill-details dt { margin: 0 0 .22rem; color: var(--ink); font-size: 1rem; line-height: 1.6; font-weight: 590; }
+.skill-details dd { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.78; overflow-wrap: anywhere; }
+.skill-details:lang(en) dd { line-height: 1.65; }
+
+.skill-figure {
+  display: none; min-width: 0; position: relative; overflow: hidden; isolation: isolate;
+  container: skill-figure / inline-size;
+  border: 1px solid var(--rule); border-radius: .95rem; background-color: var(--drawing);
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--accent) 16%, transparent) .85px, transparent 1px);
+  background-size: 15px 15px;
+}
+.skill-figure::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse at 42% 30%, color-mix(in srgb, var(--surface) 45%, transparent), transparent 72%);
+}
+.skill-figure figcaption {
+  position: absolute; right: 4.9%; bottom: 7.2%; max-width: 43%;
+  text-align: right; color: var(--muted); font-size: clamp(.84rem, 3.6cqi, 1.08rem);
+  font-weight: 500; line-height: 1.55; text-wrap: balance;
+}
+.skill-figure figcaption bdi { white-space: nowrap; }
+.skill-diagram { display: block; direction: ltr; width: 100%; height: auto; aspect-ratio: 360 / 246; }
+.skill-diagram :is(path, rect, circle, line, polyline) {
+  vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round;
+}
+.skill-diagram .edge { fill: var(--material); stroke: var(--edge); stroke-width: 1.3; }
+.skill-diagram .face { fill: var(--surface); stroke: var(--edge); stroke-width: 1.3; }
+.skill-diagram .side { fill: var(--slope); stroke: var(--edge); stroke-width: 1.1; }
+.skill-diagram .deep { fill: var(--depth); stroke: var(--edge); stroke-width: 1.1; }
+.skill-diagram .trace { fill: none; stroke: var(--faint); stroke-width: 1.5; }
+.skill-diagram .inkline { fill: none; stroke: var(--edge); stroke-width: 1.35; }
+.skill-diagram .live { fill: none; stroke: var(--accent); stroke-width: 2.15; }
+.skill-diagram .pin { fill: var(--surface); stroke: var(--accent); stroke-width: 1.7; }
+.skill-diagram .solid { fill: var(--accent); stroke: none; }
+.skill-diagram text { font-family: inherit; fill: var(--ink); font-size: 15px; font-weight: 500; }
+.skill-diagram .tech, .skill-diagram .key { font-family: Consolas, 'Courier New', monospace; font-weight: 700; }
+.skill-diagram .key { fill: var(--accent); font-size: 14px; }
+.skill-diagram [data-guide]:not([data-active]) { display: none; }
+
+.skill-plate {
+  --plate-top: var(--material); --plate-edge: var(--edge); --plate-side: var(--slope); --plate-lip: var(--depth);
+  --shift-x: 19px; --shift-y: 4px;
+  transform: translate(var(--shift-x), calc(var(--rest-y) + var(--shift-y)));
+}
+.skill-plate[data-above] { --shift-y: -7px; }
+.skill-plate[data-raised] {
+  --shift-x: 48px; --shift-y: -2px;
+  --plate-top: color-mix(in srgb, var(--accent) 33%, var(--surface)); --plate-edge: var(--accent);
+  --plate-side: var(--accent); --plate-lip: var(--accent);
+}
+.skill-motif {
+  visibility: hidden; opacity: 0; pointer-events: none; transform-origin: 102px 171px;
+  transform: translate(-10px, 28px) scale(.82);
+}
+.skill-motif[data-open] { visibility: visible; opacity: 1; transform: none; }
+.skill-piece { transform: translate(var(--dx, 0px), var(--dy, 6px)); }
+.skill-motif[data-open] .skill-piece { transform: none; }
+.skill-motif .write { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.skill-motif[data-open] .write { stroke-dashoffset: 0; }
+.skills-section[data-animated] .skill-plate { transition: transform var(--skill-duration) var(--skill-ease); }
+.skills-section[data-animated] .skill-motif {
+  transition: opacity calc(var(--skill-duration) * .24) ease, transform calc(var(--skill-duration) * .45) var(--skill-ease),
+    visibility 0s linear calc(var(--skill-duration) * .45);
+}
+.skills-section[data-animated] .skill-motif[data-open] {
+  transition: opacity calc(var(--skill-duration) * .48) ease calc(var(--skill-duration) * .21),
+    transform calc(var(--skill-duration) * .76) var(--skill-ease) calc(var(--skill-duration) * .13), visibility 0s;
+}
+.skills-section[data-animated] .skill-piece { transition: transform calc(var(--skill-duration) * .87) var(--skill-ease); }
+.skills-section[data-animated] .skill-motif[data-open] .write {
+  transition: stroke-dashoffset calc(var(--skill-duration) * .67) var(--skill-ease) calc(var(--skill-duration) * .3);
+}
+
+/* Both columns share a row so the illustration stays in place as skill panels change. */
+.skills-section[data-enhanced] .skill-layout {
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); grid-template-rows: auto auto;
+  column-gap: clamp(1.5rem, 5.2cqi, 4.5rem); row-gap: clamp(1.15rem, 2.4cqi, 2rem);
+}
+.skills-section[data-enhanced] .skill-figure { display: block; grid-area: 1 / 2; align-self: center; z-index: 1; }
+.skills-section[data-enhanced] .skill-panel:not([hidden]) {
+  display: grid; grid-column: 1 / -1; grid-row: 1 / span 2;
+  grid-template-columns: subgrid; grid-template-rows: subgrid;
+}
+.skills-section[data-enhanced] .skill-story { grid-area: 1 / 1; }
+.skills-section[data-enhanced] .skill-details { grid-column: 1 / -1; grid-row: 2; margin: 0; }
+
+@container skills (max-width: 42rem) {
+  .skill-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .skills-section[data-enhanced] .skill-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; }
+  .skills-section[data-enhanced] .skill-figure { grid-area: 1 / 1; width: 100%; max-width: 30rem; justify-self: center; }
+  .skills-section[data-enhanced] .skill-panel:not([hidden]) { grid-row: 2 / span 2; }
+  .skills-section[data-enhanced] .skill-story { grid-area: 1 / 1; }
+  .skills-section[data-enhanced] .skill-details { grid-column: 1; grid-row: 2; }
+}
+@container skills (max-width: 31rem) {
+  .skill-details { grid-template-columns: minmax(0, 1fr); }
+  .skill-story h3 { margin-block-end: .4rem; }
+  .skill-technologies { margin-block-start: .65rem; }
+}
+@container skill-figure (max-width: 345px) {
+  .skill-figure figcaption {
+    position: static; max-width: none; padding: .45rem .8rem .6rem; border-block-start: 1px solid var(--rule);
+    color: var(--ink); font-size: .85rem; text-align: start;
+  }
+}
+@container skill-figure (max-width: 310px) {
+  .skill-diagram text, .skill-diagram .key { font-size: 16.5px; }
+}
+@container skill-figure (max-width: 255px) {
+  .skill-diagram text, .skill-diagram .key { font-size: 18px; }
+}

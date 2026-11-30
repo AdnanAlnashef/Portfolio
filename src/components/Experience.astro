@@ -1,0 +1,166 @@
+---
+import { Image } from 'astro:assets';
+// Ministry photograph: https://www.mopwh.gov.sy/storage/media/shares/photo_2026-10-08_11-48-58.jpg
+import ministryFacade from '../assets/experience/ministry-damascus.jpg';
+import { employment, type Language } from '../data/profile';
+
+interface Props { language: Language }
+
+const { language } = Astro.props;
+const copy = employment[language];
+---
+
+<section class="experience" id="experience" aria-labelledby="experience-label">
+  <Image
+    src={ministryFacade}
+    alt={copy.photoAlt}
+    widths={[576, 768, 960, 1280]}
+    sizes="(max-width: 36rem) 36rem, 100vw"
+    quality={90}
+    format="webp"
+    loading="lazy"
+    decoding="async"
+    class="experience-photo"
+  />
+  <div class="experience-content shell">
+    <div class="experience-copy">
+      <h2 class="experience-label" id="experience-label">{copy.section}</h2>
+      <p class="experience-statement">{copy.lead} {copy.organization}</p>
+      <p class="experience-period">
+        <time datetime={employment.start}>{copy.since}</time>
+        <svg class="period-arrow" viewBox="0 0 36 12" width="36" height="12" aria-hidden="true" focusable="false">
+          <path d="M1 6h32m-5-5 5 5-5 5" />
+        </svg>
+        <span>{copy.present}</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .experience {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: end;
+    min-block-size: clamp(max(14rem, 17.5vw), 23.5vw, 44svh);
+    overflow: clip;
+    background: var(--page);
+    color: #fff;
+  }
+
+  .experience-photo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 53%;
+    opacity: .92;
+  }
+
+  .experience::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 76% 124% at 26% 100%, rgb(12 25 24 / .88), rgb(12 25 24 / .64) 49%, transparent 86%),
+      linear-gradient(to top, rgb(14 25 24 / .52), transparent 64%);
+  }
+
+  .experience-content { padding-block: clamp(1.15rem, 2.25vw, 2.4rem); }
+
+  /* Keep the caption to the physical left of the sign in either language. */
+  .experience-copy {
+    width: min(66%, 48rem);
+    margin-left: 0;
+    margin-right: auto;
+  }
+
+  .experience-label {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    font-size: clamp(.875rem, 1.1vw, 1rem);
+    font-weight: 520;
+    line-height: 1.5;
+    text-shadow: 0 1px 4px rgb(12 25 24 / .8);
+  }
+
+  .experience-label::before {
+    content: '';
+    inline-size: 1.9rem;
+    block-size: 2px;
+    background: #76d8c4;
+  }
+
+  .experience-statement {
+    margin-block-start: .23em;
+    font-size: clamp(1.55rem, 2.7vw, 3rem);
+    font-weight: 640;
+    line-height: 1.36;
+    text-wrap: balance;
+  }
+
+  .experience-period {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .2em clamp(.5rem, 1vw, .85rem);
+    margin-block-start: clamp(.45rem, .85vw, .85rem);
+    font-size: clamp(.875rem, 1.14vw, 1.04rem);
+    line-height: 1.5;
+    font-weight: 440;
+    color: #f0f5f3;
+  }
+
+  .period-arrow {
+    flex: none;
+    width: 1.85rem;
+    height: .74rem;
+    fill: none;
+    stroke: #76d8c4;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .experience-period:dir(rtl) .period-arrow { transform: scaleX(-1); }
+
+  @media (min-width: 701px) and (min-aspect-ratio: 2/1) {
+    .experience-photo { object-position: 50% 57%; }
+  }
+
+  @media (max-width: 700px) {
+    .experience { min-block-size: clamp(11.75rem, 52vw, 14.5rem); }
+
+    /* Keep the sign four fifths across the frame while enlarging it on phones. */
+    .experience-photo {
+      left: auto;
+      right: 20%;
+      width: max(100%, 36rem);
+      transform: translateX(20%);
+    }
+
+    .experience::before {
+      background:
+        linear-gradient(to right, rgb(12 25 24 / .83), rgb(12 25 24 / .68) 47%, transparent 77%),
+        linear-gradient(to top, rgb(14 25 24 / .5), transparent 66%);
+    }
+
+    .experience-content { padding-block: clamp(.9rem, 3.5vw, 1.4rem); }
+    .experience-copy { width: 68%; }
+    .experience-label { gap: .5rem; }
+    .experience-label::before { inline-size: 1.15rem; }
+    .experience-statement { font-size: clamp(1.08rem, 4.25vw, 1.65rem); }
+    .experience-period { column-gap: .45rem; }
+    .period-arrow { width: 1.2rem; }
+  }
+
+  @media (max-width: 360px) {
+    .experience-label::before { display: none; }
+  }
+</style>

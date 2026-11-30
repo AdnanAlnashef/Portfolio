@@ -1,0 +1,129 @@
+---
+import type { Language } from '../data/profile';
+import { contactCopy, contactLinks } from '../data/contact';
+import EmailMark from '../assets/icons/contact-email.svg';
+import RepositoryMark from '../assets/icons/repository-mark.svg';
+import LinkedInMark from '../assets/icons/contact-linkedin.svg';
+import TelegramMark from '../assets/icons/contact-telegram.svg';
+
+interface Props { language: Language }
+const { language } = Astro.props;
+const copy = contactCopy[language];
+const direction = language === 'ar' ? 'rtl' : 'ltr';
+const marks = { email: EmailMark, github: RepositoryMark, linkedin: LinkedInMark, telegram: TelegramMark };
+---
+
+<section class="contact shell" id="contact" aria-labelledby="contact-heading">
+  <div class="invitation" dir={direction}>
+    <svg class="conversation-mark" viewBox="0 0 88 54" fill="none" stroke-linecap="round"
+      stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M64 17h10a7 7 0 0 1 7 7v11a7 7 0 0 1-7 7h-3v8l-10-8H48a7 7 0 0 1-7-7v-4"
+        stroke="currentColor" opacity=".55" stroke-width="1.7" />
+      <path d="M14 4h42a7 7 0 0 1 7 7v16a7 7 0 0 1-7 7H32L20 44V34h-6a7 7 0 0 1-7-7V11a7 7 0 0 1 7-7Z"
+        fill="currentColor" fill-opacity=".055" stroke="currentColor" stroke-width="2" />
+      <path d="M29 12h-1.5c-2 0-2.7 1-2.7 2.7v1.4c0 1.5-.8 2.4-2.3 2.9 1.5.5 2.3 1.4 2.3 2.9v1.4c0 1.7.7 2.7 2.7 2.7H29m12-14h1.5c2 0 2.7 1 2.7 2.7v1.4c0 1.5.8 2.4 2.3 2.9-1.5.5-2.3 1.4-2.3 2.9v1.4c0 1.7-.7 2.7-2.7 2.7H41"
+        stroke="currentColor" stroke-width="2.2" />
+      <circle cx="35" cy="19" r="1.7" fill="currentColor" />
+    </svg>
+    <h2 id="contact-heading">{copy.opening}{' '}<span>{copy.invitation}</span></h2>
+  </div>
+
+  <address class="contact-address" dir={direction}>
+    <ul class="contact-list" role="list" aria-label={copy.links}>
+      {contactLinks.map(link => {
+        const Mark = marks[link.id];
+        return (
+          <li>
+            <a class="contact-link" href={link.href} rel={link.id === 'email' ? undefined : 'me'}>
+              <span class="contact-icon"><Mark width="32" height="30" aria-hidden="true" focusable="false" /></span>
+              <span class="contact-text">
+                <bdi class="platform" lang={link.id === 'github' || link.id === 'linkedin' ? 'en' : language}>{link.label[language]}</bdi>{' '}
+                <bdi class="handle" dir="ltr" lang="en">{link.display}</bdi>
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </address>
+</section>
+
+<style>
+  .contact {
+    display: grid;
+    direction: ltr;
+    grid-template-areas: 'links invitation';
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: clamp(2.25rem, 7vw, 7.5rem);
+    padding-block: clamp(3.15rem, 7vw, 6.5rem);
+    scroll-margin-block-start: 1.25rem;
+  }
+  .invitation { grid-area: invitation; min-width: 0; }
+  .conversation-mark {
+    display: block;
+    width: clamp(3.65rem, 5.7vw, 5rem);
+    height: auto;
+    margin-block-end: clamp(.85rem, 2vw, 1.65rem);
+    color: var(--accent);
+  }
+  .invitation h2 {
+    font-size: clamp(2.45rem, 4.85vw, 4.65rem);
+    font-weight: 660;
+    line-height: 1.36;
+  }
+  .invitation:dir(ltr) h2 { line-height: 1.13; letter-spacing: -.052em; }
+  .invitation h2 span { display: block; color: var(--accent); }
+  .contact-address { grid-area: links; min-width: 0; font-style: normal; container-type: inline-size; }
+  .contact-list { display: grid; gap: .65rem; margin: 0; padding: 0; list-style: none; }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    min-block-size: 4.45rem;
+    gap: clamp(.7rem, 1.35vw, 1.15rem);
+    padding: .65rem clamp(.8rem, 1.6vw, 1.35rem);
+    border: 1px solid var(--rule);
+    border-radius: .72rem;
+    background: var(--surface);
+    transition: border-color .2s, background-color .2s;
+  }
+  .contact-link:is(:hover, :focus-visible) {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 5%, var(--surface));
+  }
+  .contact-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 2.85rem;
+    block-size: 2.85rem;
+    flex: none;
+    color: var(--ink);
+    background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+    border-radius: .5rem;
+  }
+  .contact-icon svg { display: block; }
+  .contact-text {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: .9rem;
+  }
+  .platform { font-size: 1.03rem; line-height: 1.5; font-weight: 590; }
+  .handle { color: var(--muted); font-size: .89rem; line-height: 1.5; overflow-wrap: anywhere; }
+  @container (max-width: 26rem) {
+    .contact-link { gap: .55rem; padding-inline: .65rem; }
+    .contact-icon { inline-size: 2.5rem; block-size: 2.5rem; }
+    .contact-text { flex-direction: column; align-items: flex-start; gap: .1rem; }
+  }
+  @media (max-width: 47rem) {
+    .contact {
+      grid-template-areas: 'invitation' 'links';
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+    }
+    .invitation h2 { font-size: clamp(2.35rem, 7.8vw, 3.45rem); }
+    .conversation-mark { width: 3.45rem; margin-block-end: .7rem; }
+  }
+</style>

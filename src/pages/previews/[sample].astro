@@ -1,0 +1,58 @@
+---
+import RepositoryMark from '../../assets/icons/repository-mark.svg';
+import ProjectRepositoryLink from '../../components/ProjectRepositoryLink.astro';
+import { featuredProjects } from '../../data/projects';
+import '../../styles/site.css';
+
+// Review the mark and the actual links locally before the projects section is approved.
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { sample: 'project-links' } }] : [];
+}
+---
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>معاينة أيقونة GitHub | عدنان الناشف</title>
+  </head>
+  <body>
+    <main>
+      <h1>أيقونة روابط المشاريع</h1>
+      <ul class="samples">
+        {featuredProjects.map((project, index) => (
+          <li class:list={['sample', index % 2 === 0 ? 'light' : 'dark']}>
+            <div class="mark-study" aria-hidden="true">
+              <RepositoryMark width="116" height="87" focusable="false" />
+            </div>
+            <div class="sample-info">
+              <h2>{project.name.ar}</h2>
+              <ProjectRepositoryLink project={project} language="ar" />
+              {project.description && <p class="project-description">{project.description.ar}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </main>
+  </body>
+</html>
+
+<style>
+  main { width: min(52rem, 90%); margin: 0 auto; padding-block: clamp(2rem, 9vh, 6rem); }
+  h1 { margin: 0 0 1.4rem; font-size: clamp(1.45rem, 4vw, 2.25rem); line-height: 1.5; }
+  .samples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+  .sample { overflow: hidden; border: 1px solid var(--rule); border-radius: 1rem; background: var(--surface); color: var(--ink); }
+  .light { color-scheme: light; }
+  .dark { color-scheme: dark; }
+  .mark-study { display: grid; place-items: center; min-height: 10.5rem; background: var(--page); border-block-end: 1px solid var(--rule); }
+  .sample-info { padding: 1.2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+  h2 { font-size: 1.04rem; font-weight: 560; }
+  .project-description { flex-basis: 100%; margin: 0; color: var(--muted); line-height: 1.8; }
+  @media (max-width: 640px) {
+    .samples { grid-template-columns: 1fr; }
+    .mark-study { min-height: 7.5rem; }
+    .mark-study svg { width: 5.5rem; height: auto; }
+  }
+</style>
