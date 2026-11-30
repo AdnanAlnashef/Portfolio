@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-labelledby="title">
+  <title id="title">التصميم · Design</title>
+  <style>
+    .art { --ink:#192724;--paper:#FFFFFF;--tint:#D3E4DE;--shade:#A8C8BF;--muted:#53635F;--accent:#0F6B60; fill:none; stroke:var(--ink); stroke-width:2.15; stroke-linecap:round; stroke-linejoin:round; }
+    @media (prefers-color-scheme:dark) { .art { --ink:#F0F5F3;--paper:#202A2B;--tint:#314941;--shade:#41635A;--muted:#A9BBB5;--accent:#76D8C4; } }
+    #light:target~.art, #light-on:target~.art { --ink:#192724;--paper:#FFFFFF;--tint:#D3E4DE;--shade:#A8C8BF;--muted:#53635F;--accent:#0F6B60; }
+    #dark:target~.art, #dark-on:target~.art { --ink:#F0F5F3;--paper:#202A2B;--tint:#314941;--shade:#41635A;--muted:#A9BBB5;--accent:#76D8C4; }
+    .paper { fill:var(--paper); } .tint { fill:var(--tint); } .shade { fill:var(--shade); }
+    .accent-fill { fill:var(--accent); } .muted-fill { fill:var(--muted); } .no-stroke { stroke:none; }
+    .engrave { stroke:var(--ink); stroke-width:1.55; fill:none; }
+    .soft-line { stroke:var(--muted); stroke-width:1.45; fill:none; }
+    .accent-line { stroke:var(--accent); fill:none; } .fine { stroke-width:1.4; }
+    .code-line { stroke:var(--ink); stroke-width:3; }
+    @media (prefers-reduced-motion:no-preference) {
+      #dark-on:target~.art .gesture, #light-on:target~.art .gesture { animation:arrive .58s cubic-bezier(.22,.65,.35,1) both; }
+      @keyframes arrive { 0%,100%{transform:translateY(0)}48%{transform:translateY(-3.5px)} }
+    }
+  </style>
+  <g id="light"/><g id="dark"/><g id="light-on"/><g id="dark-on"/>
+  <g class="art">
+  <path class="shade" d="m11 60 36-17 38 16v6L49 84 11 67Z"/>
+  <path class="tint" d="m11 60 36-17 38 16-36 19Z"/>
+  <path class="engrave" d="M49 78v6"/>
+  <path class="shade" d="m11 45 36-17 38 16v6L49 69 11 52Z"/>
+  <path class="paper" d="m11 45 36-17 38 16-36 19Z"/>
+  <path class="engrave" d="M49 63v6"/>
+  <g class="gesture">
+    <path class="shade" d="m11 30 36-17 38 16v6L49 54 11 37Z"/>
+    <path class="paper" d="m11 30 36-17 38 16-36 19Z"/>
+    <path class="engrave" d="M49 48v6"/>
+    <path class="accent-line fine" d="m31.5 32.2 9.1-4.5 10 4.1 12.7-6.1m-12.7 6.1 7.3 3"/>
+    <path class="accent-fill fine" d="m25.5 32.2 6.4-3 6.7 2.9-6.5 3.2Z"/>
+    <path class="tint fine" d="m54.5 26.6 7.5-3.6 7.7 3.2-7.5 3.8Z"/>
+    <path class="accent-fill fine" d="m51.2 35 6.2-3 6.6 2.7-6.3 3.2Z"/>
+  </g>
+  </g>
+</svg>
