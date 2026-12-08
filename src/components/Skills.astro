@@ -1,64 +1,38 @@
 ---
+import { basePath } from '../data/site';
 import type { Language } from '../data/profile';
-import { initialSkill, skillGroups, skillsHeading } from '../data/skills';
+import { skillGroups, skillsHeading } from '../data/skills';
 import SkillDiagram from './SkillDiagram.astro';
 import TechnicalText from './TechnicalText.astro';
 import '../styles/skills.css';
 
 interface Props { language: Language }
 const { language } = Astro.props;
-const heading = skillsHeading[language];
 ---
-<section id="skills" class="skills-section shell" data-skills data-initial={initialSkill} aria-labelledby="skills-heading">
+
+<section id="skills" class="skills-section shell" aria-labelledby="skills-heading">
   <header class="skills-heading">
-    <h2 id="skills-heading">{heading.title}</h2>
+    <h2 id="skills-heading">{skillsHeading[language]}</h2>
+    <span class="skills-rule" aria-hidden="true"></span>
+    <span class="skills-signature" aria-hidden="true"
+      style={{ maskImage: `url("${basePath}adnan-braces.svg")` }}></span>
   </header>
 
-  <nav class="skill-tabs" aria-label={heading.navigation} data-skill-nav>
+  <div class="skills-grid">
     {skillGroups.map(group => (
-      <a id={'skill-tab-' + group.id} href={'#skill-' + group.id} data-skill-tab={group.id}>
-        {group[language].tab}
-      </a>
+      <article id={`skill-${group.id}`} class="skill-group" data-group={group.id}
+        aria-labelledby={`skill-heading-${group.id}`}>
+        <header class="skill-header">
+          <h3 id={`skill-heading-${group.id}`}>{group.title[language]}</h3>
+          <SkillDiagram group={group.id} />
+        </header>
+        <p class="skill-practice"><TechnicalText language={language} text={group.practice[language]} /></p>
+        <ul class="skill-technologies" role="list">
+          {group.technologies.map(technology => (
+            <li><bdi lang="en" dir="ltr">{technology}</bdi></li>
+          ))}
+        </ul>
+      </article>
     ))}
-  </nav>
-
-  <div class="skill-layout">
-    <figure class="skill-figure">
-      <SkillDiagram language={language} />
-      <figcaption>
-        {skillGroups.map(group => (
-          <span data-skill-caption={group.id} hidden={group.id !== initialSkill}>
-            <TechnicalText language={language} text={group[language].caption} />
-          </span>
-        ))}
-      </figcaption>
-    </figure>
-
-    {skillGroups.map(group => {
-      const copy = group[language];
-      return (
-        <article id={'skill-' + group.id} class="skill-panel" data-skill-panel={group.id}
-          data-illustration={copy.illustration} aria-labelledby={'skill-heading-' + group.id}>
-          <div class="skill-story">
-            <h3 id={'skill-heading-' + group.id}><TechnicalText language={language} text={copy.title} /></h3>
-            <p><TechnicalText language={language} text={copy.description} /></p>
-            <ul class="skill-technologies" lang="en" dir="ltr">
-              {group.technologies.map(technology => <li>{technology}</li>)}
-            </ul>
-          </div>
-          <dl class="skill-details">
-            {copy.details.map(([label, value]) => (
-              <div>
-                <dt><TechnicalText language={language} text={label} /></dt>
-                <dd><TechnicalText language={language} text={value} /></dd>
-              </div>
-            ))}
-          </dl>
-        </article>
-      );
-    })}
   </div>
 </section>
-<script>
-  import '../scripts/skills.js';
-</script>

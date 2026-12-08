@@ -1,0 +1,94 @@
+---
+import type { getImage } from 'astro:assets';
+import type { Language } from '../data/profile';
+import TechnicalText from './TechnicalText.astro';
+import '../styles/gallery.css';
+
+interface GalleryItem {
+  image: ImageMetadata;
+  thumb: Awaited<ReturnType<typeof getImage>>;
+  title: string;
+  subtitle?: string;
+  meta: string;
+  document: string;
+  alt?: string;
+}
+
+interface Props {
+  language: Language;
+  indexId: string;
+  items: GalleryItem[];
+  copy: Record<
+    'gallery' | 'index' | 'close' | 'previous' | 'next' | 'of' | 'zoomIn' | 'zoomOut' |
+    'fit' | 'document' | 'viewport' | 'unavailable', string
+  >;
+}
+const { language, indexId, items, copy } = Astro.props;
+---
+
+<nav id={indexId} class="gallery-index" aria-label={copy.index}>
+  {items.map(item => (
+    <a class="gallery-item" href={item.document} data-full={item.image.src}
+      data-width={item.image.width} data-height={item.image.height} data-alt={item.alt} data-meta={item.meta}>
+      <img src={item.thumb.src} width={item.thumb.attributes.width} height={item.thumb.attributes.height}
+        loading="lazy" decoding="async" alt="" />
+      <span class="gallery-item-copy">
+        <strong data-item-title><TechnicalText language={language} text={item.title} /></strong>
+        {item.subtitle && <small><bdi>{item.subtitle}</bdi></small>}
+      </span>
+    </a>
+  ))}
+</nav>
+
+<dialog class="gallery-dialog" data-single={items.length === 1 || undefined} aria-label={copy.gallery}>
+  <div class="gallery-dialog-inner">
+    <header class="gallery-dialog-heading">
+      <div class="gallery-current" aria-live="polite" aria-atomic="true">
+        <h3 data-current-title></h3>
+        <p data-current-meta></p>
+      </div>
+      <button class="gallery-key gallery-close" type="button" aria-label={copy.close} title={copy.close} autofocus>
+        <span aria-hidden="true">×</span>
+      </button>
+    </header>
+    <div class="gallery-dialog-body">
+      <div class="gallery-reader">
+        <div class="gallery-viewport" dir="ltr" tabindex="0" role="region" aria-label={copy.viewport}>
+          <div class="gallery-canvas">
+            <div class="gallery-paper">
+              <img data-preview alt="" draggable="false" aria-hidden="true" />
+              <img data-original alt="" draggable="false" hidden />
+            </div>
+          </div>
+        </div>
+        <p class="gallery-load-error" role="status" hidden>{copy.unavailable}</p>
+        <div class="gallery-toolbar">
+          <div class="gallery-pager">
+            <button class="gallery-key" type="button" data-prev aria-label={copy.previous} title={copy.previous}>
+              <span class="gallery-chevron previous" aria-hidden="true"></span>
+            </button>
+            <span class="gallery-position" data-position data-of={copy.of}></span>
+            <button class="gallery-key" type="button" data-next aria-label={copy.next} title={copy.next}>
+              <span class="gallery-chevron next" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="gallery-zoom" dir="ltr">
+            <button class="gallery-key" type="button" data-zoom-out aria-label={copy.zoomOut} title={copy.zoomOut}>−</button>
+            <button class="gallery-fit" type="button" data-fit aria-label={copy.fit} title={copy.fit}></button>
+            <button class="gallery-key" type="button" data-zoom-in aria-label={copy.zoomIn} title={copy.zoomIn}>+</button>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-sidebar">
+        <div class="gallery-index-slot"></div>
+        <a class="gallery-document" data-document target="_blank" rel="noopener">
+          {copy.document}<span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  import '../scripts/gallery.js';
+</script>

@@ -1,146 +1,73 @@
 ---
-import type { Language } from '../data/profile';
-import { initialSkill, skillGroups } from '../data/skills';
+import type { SkillGroupId } from '../data/skills';
 
-interface Props { language: Language }
-
-const { language } = Astro.props;
-const arabic = language === 'ar';
-const activeIndex = skillGroups.findIndex(group => group.id === initialSkill);
-const plates = skillGroups.map((group, level) => {
-  const restY = 145 + level * 7;
-  const [portX, portY] = group.diagramPort;
-  const wireY = restY + 24;
-  const wire = `M166 ${wireY}H${portX - 7}Q${portX} ${wireY} ${portX} ${wireY - 7}V${portY}`;
-  return { id: group.id, level, restY, portX, portY, wire };
-});
+interface Props { group: SkillGroupId }
+const { group } = Astro.props;
 ---
-<svg class="skill-diagram" viewBox="0 0 360 246" width="360" height="246" role="img" focusable="false"
-  aria-label={skillGroups[activeIndex][language].illustration}>
-  <defs>
-    <g id="skills-sheet">
-      <path class="sheet-face" d="M4 24 52 3Q55 1 59 3l59 22-51 23Z" fill="var(--plate-top)" stroke="var(--plate-edge)" stroke-width="1.15"/>
-      <path class="sheet-face" d="M4 24 67 48v4L4 28Z" fill="var(--plate-side)" stroke="var(--plate-edge)" stroke-width="1"/>
-      <path class="sheet-face" d="m67 48 51-23v4L67 52Z" fill="var(--plate-lip)" stroke="var(--plate-edge)" stroke-width="1"/>
-      <path d="m20 24 34-14 10 4m-1 26 8-4m7-2 22-10" fill="none" stroke="var(--plate-edge)" stroke-width=".8" opacity=".6"/>
+
+<svg class="skill-glyph" viewBox="0 0 84 58" width="84" height="58" fill="none"
+  stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"
+  aria-hidden="true" focusable="false">
+  {group === 'backend' && <>
+    <path class="glyph-trace" d="M3 29h9l5 3m-7 10h8l6-3m35-24 7-4h11m-14 9 6-3h12"/>
+    <circle class="glyph-face" cx="4" cy="29" r="2"/><circle class="glyph-face" cx="77" cy="11" r="2"/>
+    <path class="glyph-side" d="m12 31 30-15 30 15v5L42 51 12 36Z"/>
+    <path class="glyph-mid" d="m12 31 30-15 30 15-30 15Z"/>
+    <g class="glyph-cap">
+      <path class="glyph-side" d="M17 23 42 10l25 13v7L42 43 17 30Z"/>
+      <path class="glyph-face" d="M17 23 42 10l25 13-25 13Z"/>
+      <text x="42" y="26" text-anchor="middle" direction="ltr">.NET</text>
     </g>
-    <g id="skills-module" stroke="var(--edge)" stroke-linejoin="round" stroke-width="1.2">
-      <path fill="var(--depth)" d="M0 13 24 24v16L0 28Z"/>
-      <path fill="var(--slope)" d="m24 24 26-12v16L24 40Z"/>
-      <path fill="var(--surface)" d="M0 13 26 1l24 11-26 12Z"/>
-      <path fill="var(--material)" stroke-width="1" d="m12 13 14-6 12 5-14 7Z"/>
+  </>}
+  {group === 'database' && <>
+    <path class="glyph-trace" d="M4 35h9l7-5m44-7h9l6-6"/>
+    <circle class="glyph-face" cx="4" cy="35" r="2"/><circle class="glyph-face" cx="79" cy="17" r="2"/>
+    <path class="glyph-side" d="M19 15c0-5 10-9 23-9s23 4 23 9v26c0 5-10 10-23 10s-23-5-23-10Z"/>
+    <path class="glyph-mid" d="M19 24c0 5 10 10 23 10s23-5 23-10v9c0 5-10 10-23 10s-23-5-23-10Z"/>
+    <g class="glyph-cap">
+      <ellipse class="glyph-face" cx="42" cy="15" rx="23" ry="9"/>
+      <path class="glyph-trace" d="M29 15c3-2 7-3 13-3"/>
     </g>
-  </defs>
-  {plates.map(plate => (
-    <g data-guide={plate.id} data-active={plate.id === initialSkill || undefined} aria-hidden="true">
-      <path class="trace" d={plate.wire} stroke-dasharray="2 4" />
-      <path class="inkline" data-guide-line d={plate.wire} pathLength="1" stroke-dasharray="1" opacity=".78" />
-      <circle class="pin" cx={plate.portX} cy={plate.portY} r="2.6" />
+    <path d="m25 24 3 1m-3 8 3 1m-3 8 3 1"/>
+  </>}
+  {group === 'design' && <>
+    <path class="glyph-side" d="m11 36 31-15 31 15v4L42 55 11 40Z"/>
+    <path class="glyph-mid" d="m11 36 31-15 31 15-31 15Z"/>
+    <path class="glyph-mid" d="m11 25 31-15 31 15v4L42 44 11 29Z"/>
+    <path class="glyph-face" d="m11 25 31-15 31 15-31 15Z"/>
+    <g class="glyph-cap">
+      <path class="glyph-side" d="M11 16 42 2l31 14v4L42 35 11 20Z"/>
+      <path class="glyph-face" d="M11 16 42 2l31 14-31 15Z"/>
+      <path d="m30 16 12-6 12 6-12 6Z"/>
     </g>
-  ))}
-  <g aria-hidden="true">
-    {plates.slice().reverse().map(plate => (
-      <g class="skill-plate" data-sheet={plate.id} data-level={plate.level} style={`--rest-y: ${plate.restY}px`}
-        data-above={plate.level < activeIndex || undefined} data-raised={plate.id === initialSkill || undefined}>
-        <use href="#skills-sheet" />
-      </g>
-    ))}
-  </g>
-  <g class="skill-motif" data-motif="backend" data-open>
-    <path class="trace" d="M26 68h54q6 0 10 6l11 16q3 5 10 5h31m80-16h31q6 0 11-7l13-16q3-4 9-4h48"/>
-    <path class="trace" d="M26 78h49q7 0 12 7l11 15q4 5 11 5h32m84-16h33q6 0 10-5l15-20q3-3 8-3h43"/>
-    <path class="live write" data-flow pathLength="1" d="M29 78h47q6 0 11 7l11 15q4 5 11 5h36l76-26h33q6 0 11-7l12-16q3-4 9-4h46"/>
-    <circle class="pin" cx="27" cy="78" r="3.4"/><circle class="pin" cx="333" cy="52" r="3.4"/>
-    <g class="skill-piece" style="--dy:18px">
-      <path class="deep" d="m111 70 67 33v14l-67-33Z"/>
-      <path class="side" d="m178 103 69-34v14l-69 34Z"/>
-      <path class="face" d="m111 70 69-35 67 34-69 34Z"/>
-      <path class="edge" d="m126 69 54-26 51 26-53 26Z"/>
-      <path class="inkline" d="m118 81 13 6m3 2 6 2m63 8 17-8m4-2 7-3"/>
-      <text class="tech" x="179" y="74" text-anchor="middle">.NET</text>
+  </>}
+  {group === 'web' && <>
+    <path class="glyph-side" d="m10 11 5-5h57l4 4v33l-5 5H13Z"/>
+    <rect class="glyph-face" x="9" y="11" width="62" height="38" rx="3"/>
+    <path class="glyph-mid" d="M9 14q0-3 3-3h56q3 0 3 3v6H9Z"/>
+    <path d="M15 16h1m4 0h1m4 0h1"/>
+    <path class="glyph-trace" d="M25 21v27m-10-20h5m-5 6h5"/>
+    <path d="m40 29-6 5 6 5m15-10 6 5-6 5m-5-12-4 14"/>
+  </>}
+  {group === 'testing' && <>
+    <path class="glyph-trace" d="M5 43h73"/>
+    <path d="M14 39h57M23 39c11 0 5-19 18-19h12"/>
+    <circle class="glyph-face" cx="14" cy="39" r="4.3"/>
+    <circle class="glyph-mid" cx="39" cy="20" r="4.3"/>
+    <circle class="glyph-face" cx="70" cy="39" r="4.3"/>
+    <g class="glyph-cap">
+      <path class="glyph-side" d="m47 12 5-4h20v19l-5 4H47Z"/>
+      <rect class="glyph-face" x="46" y="12" width="21" height="19" rx="2.5"/>
+      <path d="m50.5 21 3.8 3.6 7.7-8"/>
     </g>
-    <text x="28" y="56">{arabic ? 'طلب' : 'Request'}</text>
-    <text x="330" y="35" text-anchor="end">{arabic ? 'استجابة' : 'Response'}</text>
-  </g>
-  <g class="skill-motif" data-motif="database">
-    <path class="trace" d="M198 102h-18q-9 0-9-9v-5q0-9-9-9h-24"/>
-    <path class="live write" data-flow pathLength="1" d="M198 102h-18q-9 0-9-9v-5q0-9-9-9h-24"/>
-    <g class="skill-piece" style="--dx:27px;--dy:11px">
-      <path class="side" d="M22 40 29 34h110l-7 6Zm110 0 7-6v66l-7 6Z"/>
-      <rect class="face" x="22" y="40" width="110" height="66" rx="3"/>
-      <path class="edge" d="M22 44q0-4 4-4h102q4 0 4 4v20H22Z"/>
-      <text x="77" y="57" text-anchor="middle">{arabic ? 'الرحلات' : 'Trips'}</text>
-      <text class="tech" x="33" y="86">Id</text><text class="key" x="118" y="86" text-anchor="end">PK</text>
-      <path class="trace" d="M34 97h46"/><circle class="pin" cx="136" cy="79" r="3.5"/>
-    </g>
-    <g class="skill-piece" style="--dx:-27px;--dy:10px">
-      <path class="side" d="m200 36 7-6h137l-7 6Zm137 0 7-6v80l-7 6Z"/>
-      <rect class="face" x="200" y="36" width="137" height="80" rx="3"/>
-      <path class="edge" d="M200 40q0-4 4-4h129q4 0 4 4v20H200Z"/>
-      <text x="268.5" y="54" text-anchor="middle">{arabic ? 'الاشتراكات' : 'Subscriptions'}</text>
-      <text class="tech" x="211" y="80">Id</text><text class="key" x="326" y="80" text-anchor="end">PK</text>
-      <path class="trace" d="M201 87h135"/><text class="tech" x="211" y="106">TripId</text><text class="key" x="326" y="106" text-anchor="end">FK</text>
-      <circle class="pin" cx="198" cy="102" r="3.5"/>
-    </g>
-  </g>
-  <g class="skill-motif" data-motif="design">
-    <path class="side" d="m73 88 114-50 105 44v6l-113 52-106-45Z"/>
-    <path class="edge" d="m73 88 114-50 105 44-113 52Z"/>
-    <path class="trace" d="m101 91 81-35 80 29-81 37Z"/>
-    <path class="live write" data-flow pathLength="1" d="m102 83 32 14 49-22 40 17 29-13"/>
-    <g class="skill-piece" style="--dx:24px;--dy:15px"><use href="#skills-module" x="84" y="49"/></g>
-    <g class="skill-piece" style="--dx:1px;--dy:26px"><use href="#skills-module" x="155" y="21"/></g>
-    <g class="skill-piece" style="--dx:-20px;--dy:13px"><use href="#skills-module" x="224" y="50"/></g>
-    <path class="inkline" d="M45 46h44l8 6"/><text x="20" y="34">{arabic ? 'وحدة' : 'Module'}</text>
-  </g>
-  <g class="skill-motif" data-motif="deploy">
-    <g class="skill-piece" style="--dx:11px;--dy:10px">
-      <path class="deep" d="m28 64 22 10v25L28 89Z"/>
-      <path class="side" d="m50 74 23-11v24L50 99Z"/>
-      <path class="face" d="m28 64 23-11 22 10-23 11Z"/>
-      <text class="tech" x="51" y="43" text-anchor="middle">.NET</text>
-    </g>
-    <path class="trace" d="M79 79h37q7 0 11-7l8-12h14m71 24h34l12-12h51"/>
-    <path class="live write" data-flow pathLength="1" d="M79 79h37q7 0 11-7l8-12h14m71 24h34l12-12h51"/>
-    <g class="skill-piece" style="--dy:14px">
-      <path class="side" d="m143 44 11-9h64l-11 9Zm64 0 11-9v76l-11 10Z"/>
-      <rect class="face" x="143" y="44" width="64" height="77" rx="3"/>
-      <path class="edge" d="M148 51h53v13h-53Zm0 21h53v13h-53Z"/>
-      <path class="inkline" d="M153 57h22m-22 21h22"/><circle class="solid" cx="195" cy="58" r="2"/><circle class="solid" cx="195" cy="79" r="2"/>
-      <text class="tech" x="175" y="108" text-anchor="middle">IIS</text>
-    </g>
-    <circle class="pin" cx="320" cy="72" r="4"/><text class="tech" x="314" y="54" text-anchor="end">HTTPS</text>
-  </g>
-  <g class="skill-motif" data-motif="testing">
-    <g class="skill-piece" style="--dy:9px;--dx:12px">
-      <path class="side" d="m30 47 7-6h88l-7 6Zm88 0 7-6v68l-7 7Z"/>
-      <rect class="face" x="30" y="47" width="88" height="69" rx="3"/>
-      <path class="edge" d="M30 50q0-3 3-3h82q3 0 3 3v17H30Z"/>
-      <text class="tech" x="73" y="62" text-anchor="middle">xUnit</text>
-      <path class="inkline" d="M53 82h45m-45 17h33"/>
-      <path class="live write" pathLength="1" d="m39 81 3 3 5-7m-8 21 3 3 5-7"/>
-    </g>
-    <path class="trace" d="M128 84h26m0 0h160m-150 0c27 0 13-36 48-36h29c27 0 21 36 47 36"/>
-    <path class="live write" data-flow pathLength="1" d="M146 84h18c27 0 13-36 48-36h29c27 0 21 36 47 36h28"/>
-    <g class="skill-piece" style="--dy:5px">
-      <circle class="pin" cx="164" cy="84" r="4"/><circle class="pin" cx="225" cy="48" r="4"/>
-      <circle class="pin" cx="288" cy="84" r="4"/><circle class="pin" cx="316" cy="84" r="4"/>
-    </g>
-    <text class="tech" x="314" y="111" text-anchor="end">Git</text>
-  </g>
-  <g class="skill-motif" data-motif="web">
-    <text class="tech" x="36" y="61">API</text>
-    <path class="trace" d="M34 77h39q8 0 13 6l10 12h28"/>
-    <path class="live write" data-flow pathLength="1" d="M34 77h39q8 0 13 6l10 12h28"/>
-    <circle class="pin" cx="34" cy="77" r="3.5"/>
-    <g class="skill-piece" style="--dx:-19px;--dy:10px">
-      <path class="side" d="m122 38 8-7h163l-8 7Zm163 0 8-7v81l-8 7Z"/>
-      <rect class="face" x="122" y="38" width="163" height="81" rx="4"/>
-      <path class="edge" d="M122 42q0-4 4-4h155q4 0 4 4v13H122Z"/>
-      <circle class="solid" cx="132" cy="47" r="1.7"/><circle class="solid" cx="140" cy="47" r="1.7"/><circle class="solid" cx="148" cy="47" r="1.7"/>
-      <path class="trace" d="M181 55v63m-45-50h30m-30 12h21m-21 12h27"/>
-      <path class="inkline" d="M193 66h43"/><rect class="edge" x="193" y="74" width="77" height="14" rx="2"/>
-      <path class="live write" pathLength="1" d="M200 81h39"/><rect class="solid" x="193" y="97" width="32" height="9" rx="2"/>
-    </g>
-  </g>
+  </>}
+  {group === 'deploy' && <>
+    <path class="glyph-trace" d="M5 38h12l6-6h10m28-19h9l7-6"/>
+    <circle class="glyph-face" cx="5" cy="38" r="2"/>
+    <path class="glyph-side" d="m26 12 8-7h33v39l-8 7H26Z"/>
+    <rect class="glyph-face" x="25" y="12" width="34" height="39" rx="2.5"/>
+    <path class="glyph-mid" d="M29 17h26v8H29Zm0 13h26v8H29Z"/>
+    <path d="M32.5 21h7m-7 13h7m2 10h8"/>
+    <circle class="glyph-dot" cx="51" cy="21" r="1.1"/><circle class="glyph-dot" cx="51" cy="34" r="1.1"/>
+  </>}
 </svg>

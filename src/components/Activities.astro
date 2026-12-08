@@ -1,0 +1,68 @@
+---
+import { getImage } from 'astro:assets';
+import { activities, activityCopy } from '../data/activities';
+import type { Language } from '../data/profile';
+import MediaGallery from './MediaGallery.astro';
+import TechnicalText from './TechnicalText.astro';
+import '../styles/activities.css';
+
+interface Props { language: Language }
+const { language } = Astro.props;
+const copy = activityCopy[language];
+const locale = language === 'ar' ? 'ar-SY-u-nu-arab' : 'en';
+const numbers = new Intl.NumberFormat(locale);
+const dates = new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const albums = await Promise.all(activities.map(async (event) => {
+  const title = event.title[language];
+  const place = event.place[language];
+  const items = await Promise.all(event.photos.map(async ({ image, caption, alt }, index) => ({
+    image,
+    thumb: await getImage({ src: image, width: index === 0 ? 768 : 420, format: 'webp', quality: 84 }),
+    title: caption[language], alt: alt[language], meta: [title, place].join(' · '), document: image.src,
+  })));
+  const indexId = event.id + '-photos';
+  const single = items.length === 1;
+  return {
+    event, title, place, items, indexId, source: event.source[language],
+    openLabel: single ? copy.photo : copy.photos,
+    openHref: single ? items[0].document : '#' + indexId,
+  };
+}));
+---
+
+<section id="activities" class="activities shell" aria-labelledby="activities-heading">
+  <header class="activities-heading"><h2 id="activities-heading">{copy.heading}</h2></header>
+  {albums.map(({ event, title, place, items, indexId, source, openLabel, openHref }) => (
+    <article id={event.id} class="event-album" aria-labelledby={event.id + '-heading'} data-media-gallery data-locale={locale}>
+      <div class="event-story">
+        <p class="event-meta">
+          {event.month && <>
+            <time datetime={event.month}>{dates.format(new Date(event.month + '-01T00:00:00Z'))}</time>
+            <span aria-hidden="true">·</span>
+          </>}
+          <span>{place}</span>
+        </p>
+        <h3 id={event.id + '-heading'}><TechnicalText {language} text={title} /></h3>
+        <p class="event-description"><TechnicalText {language} text={event.description[language]} /></p>
+        <div class="event-actions">
+          <a class="event-open" href={openHref} data-open-gallery="0">
+            {openLabel}{items.length > 1 && <span class="event-count">{numbers.format(items.length)}</span>}
+          </a>
+          <a class="event-source" href={source.href} target="_blank" rel="noopener">
+            {source.label}<span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      <a class="event-cover" href={openHref} data-open-gallery="0" aria-label={openLabel + ' · ' + title}>
+        {items.slice(0, 3).map((photo) => (
+          <span class="event-print" data-portrait={photo.image.height > photo.image.width || undefined}
+            style={items.length === 1 ? '--photo-ratio: ' + photo.image.width + ' / ' + photo.image.height : undefined}>
+            <img src={photo.thumb.src} width={photo.thumb.attributes.width} height={photo.thumb.attributes.height}
+              alt="" loading="lazy" decoding="async" />
+          </span>
+        ))}
+      </a>
+      <MediaGallery {language} {indexId} {items} copy={{ ...copy, gallery: copy.gallery + ' · ' + title }} />
+    </article>
+  ))}
+</section>

@@ -9,6 +9,8 @@ import Experience from './Experience.astro';
 import Projects from './Projects.astro';
 import Skills from './Skills.astro';
 import Education from './Education.astro';
+import Certificates from './Certificates.astro';
+import Activities from './Activities.astro';
 import Contact from './Contact.astro';
 import '../styles/site.css';
 
@@ -84,21 +86,23 @@ const profilePage = {
     </script>
   </head>
   <body>
-    <header class="shell masthead">
-      <a class="brand" href={routes[language]} aria-label={name + ' · ' + t.home}>
-        <img src={base + 'adnan-braces.svg'} width="66" height="44" alt="" />
-      </a>
-      <nav class="controls" aria-label={t.controls}>
-        <a class="language-control" href={routes[other]} hreflang={other} lang={other}
-          dir={arabic ? 'ltr' : 'rtl'} aria-label={t.switchLanguage}>
-          {arabic ? 'English' : 'العربية'}
+    <header class="masthead">
+      <div class="masthead-inner shell">
+        <a class="brand" href={routes[language]} aria-label={name + ' · ' + t.home}>
+          <img src={base + 'adnan-braces.svg'} width="66" height="44" alt="" />
         </a>
-        <span class="control-divider" aria-hidden="true"></span>
-        <button class="theme-control" type="button" data-theme-toggle disabled
-          data-use-dark={t.useDark} data-use-light={t.useLight} aria-label={t.dark} aria-pressed="false">
-          <span class="mode-symbol" aria-hidden="true"></span>
-        </button>
-      </nav>
+        <nav class="controls" aria-label={t.controls}>
+          <a class="language-control" href={routes[other]} hreflang={other} lang={other}
+            dir={arabic ? 'ltr' : 'rtl'} aria-label={t.switchLanguage}>
+            {arabic ? 'English' : 'العربية'}
+          </a>
+          <span class="control-divider" aria-hidden="true"></span>
+          <button class="theme-control" type="button" data-theme-toggle disabled
+            data-use-dark={t.useDark} data-use-light={t.useLight} aria-label={t.dark} aria-pressed="false">
+            <span class="mode-symbol" aria-hidden="true"></span>
+          </button>
+        </nav>
+      </div>
     </header>
 
     <main>
@@ -136,6 +140,8 @@ const profilePage = {
       <Projects language={language} />
       <Skills language={language} />
       <Education language={language} />
+      <Certificates language={language} />
+      <Activities language={language} />
       <Contact language={language} />
     </main>
     <footer class="site-footer shell">

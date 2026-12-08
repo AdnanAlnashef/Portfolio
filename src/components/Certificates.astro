@@ -1,0 +1,56 @@
+---
+import { getImage } from 'astro:assets';
+import { certificates, certificateCopy } from '../data/certificates';
+import type { Language } from '../data/profile';
+import TechnicalText from './TechnicalText.astro';
+import MediaGallery from './MediaGallery.astro';
+import '../styles/certificates.css';
+
+interface Props { language: Language }
+const { language } = Astro.props;
+const copy = certificateCopy[language];
+const locale = language === 'ar' ? 'ar-u-nu-arab' : 'en';
+const numbers = new Intl.NumberFormat(locale);
+const dates = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const items = await Promise.all(certificates.map(async (certificate) => {
+  const { image, title, label, issuer, date, pdf } = certificate;
+  const thumb = await getImage({ src: image, width: 640, format: 'webp', quality: 84 });
+  return {
+    image, thumb, title: title[language], label: label[language], subtitle: issuer[language],
+    document: pdf ?? image.src,
+    meta: [issuer[language], pdf ? 'Coursera' : '', dates.format(new Date(date))].filter(Boolean).join(' · '),
+  };
+}));
+---
+
+<section id="certificates" class="certificates shell" data-media-gallery data-locale={locale} aria-labelledby="certificates-heading">
+  <header class="certificates-heading">
+    <h2 id="certificates-heading">{copy.heading}</h2>
+    <span class="certificates-rule" aria-hidden="true"></span>
+    <a class="certificate-open" href="#certificate-index" data-open-gallery="0">
+      <span class="certificate-grid-icon" aria-hidden="true"></span>
+      {copy.openAll}
+      <span class="certificate-total">{numbers.format(items.length)}</span>
+    </a>
+  </header>
+
+  <div class="certificate-table">
+    <div class="certificate-fan">
+      {items.slice(0, 4).map((item, index) => (
+        <a class="certificate-card" data-open-gallery={index} data-portrait={item.image.height > item.image.width || undefined}
+          href={item.document} aria-label={copy.open + ' · ' + item.title}>
+          <span class="certificate-sheet">
+            <img class="certificate-print" src={item.thumb.src} width={item.thumb.attributes.width} height={item.thumb.attributes.height}
+              loading="lazy" decoding="async" alt="" />
+            <span class="certificate-caption">
+              <span class="certificate-issuer"><bdi>{item.subtitle}</bdi></span>
+              <strong><TechnicalText language={language} text={item.label} /></strong>
+            </span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <MediaGallery language={language} indexId="certificate-index" {items} {copy} />
+</section>
