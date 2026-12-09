@@ -18,7 +18,7 @@ const items = await Promise.all(certificates.map(async (certificate) => {
   return {
     image, thumb, title: title[language], label: label[language], subtitle: issuer[language],
     document: pdf ?? image.src,
-    meta: [issuer[language], pdf ? 'Coursera' : '', dates.format(new Date(date))].filter(Boolean).join(' · '),
+    meta: [issuer[language], certificate.type === 'course' ? 'Coursera' : '', dates.format(new Date(date))].filter(Boolean).join(' · '),
   };
 }));
 ---
@@ -41,7 +41,7 @@ const items = await Promise.all(certificates.map(async (certificate) => {
           href={item.document} aria-label={copy.open + ' · ' + item.title}>
           <span class="certificate-sheet">
             <img class="certificate-print" src={item.thumb.src} width={item.thumb.attributes.width} height={item.thumb.attributes.height}
-              loading="lazy" decoding="async" alt="" />
+              loading="lazy" decoding="async" alt={item.title} />
             <span class="certificate-caption">
               <span class="certificate-issuer"><bdi>{item.subtitle}</bdi></span>
               <strong><TechnicalText language={language} text={item.label} /></strong>

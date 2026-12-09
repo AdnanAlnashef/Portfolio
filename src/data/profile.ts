@@ -1,7 +1,7 @@
 export const profile = {
   name: { ar: 'عدنان الناشف', en: 'Adnan Alnashef' },
-  architecture: ['Clean Architecture', 'Modular Monolith', 'Vertical Slice Architecture'],
-  technologies: ['ASP.NET MVC', 'Web API', 'SQL Server', 'Oracle'],
+  city: { ar: 'دمشق', en: 'Damascus' },
+  country: { ar: 'سوريا', en: 'Syria' },
 } as const;
 
 export const employment = {
@@ -36,10 +36,13 @@ export const workflow = [
 export const introduction = {
   ar: {
     title: 'عدنان الناشف | مطوّر باك إند متخصص في .NET',
-    description: 'عدنان الناشف (Adnan Alnashef) مطوّر باك إند في دمشق، سوريا. يصمّم أنظمة .NET ويطوّر واجهات API. اطّلع على مشاريعه وخبرته المهنية وطرق التواصل معه.',
+    description: 'عدنان الناشف (Adnan Alnashef) مطوّر باك إند في دمشق، سوريا. يبني خدمات وواجهات API باستخدام C# وASP.NET Core، ويصمّم قواعد البيانات ويختبر قواعد العمل.',
     role: 'مطوّر باك إند متخصص في .NET',
-    statement: 'خلف الواجهة، أُهندس أنظمة .NET مُحكَمة البنية.',
-    location: 'دمشق، سوريا',
+    statement: 'مطوّر باك إند أبني خدمات .NET وأصمّم واجهات API وقواعد البيانات.',
+    location: [profile.city.ar, profile.country.ar].join('، '),
+    about: 'نبذة عنّي',
+    answers: 'أسئلة وأجوبة',
+    plainText: 'نسخة نصيّة',
     projects: 'شاهد ما بنيتُ',
     workflow: 'مسار العمل',
     home: 'الصفحة الرئيسية',
@@ -51,10 +54,13 @@ export const introduction = {
   },
   en: {
     title: 'Adnan Alnashef | .NET Backend Developer',
-    description: 'Adnan Alnashef (عدنان الناشف) is a .NET backend developer based in Damascus, Syria. Explore his projects, experience in system design and API development, and contact details.',
+    description: 'Adnan Alnashef (عدنان الناشف) is a .NET backend developer in Damascus, Syria. He builds APIs with C# and ASP.NET Core, designs databases and tests business rules.',
     role: '.NET Backend Developer',
-    statement: 'Behind the interface, I build well-architected .NET systems.',
-    location: 'Damascus, Syria',
+    statement: 'I’m a .NET backend developer. I design APIs and the databases behind them.',
+    location: [profile.city.en, profile.country.en].join(', '),
+    about: 'About me',
+    answers: 'Questions & answers',
+    plainText: 'Text version',
     projects: 'See what I’ve built',
     workflow: 'Workflow',
     home: 'Home',

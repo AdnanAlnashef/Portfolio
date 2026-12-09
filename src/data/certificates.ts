@@ -15,6 +15,8 @@ import pythonPdf from '../assets/certificates/python-for-everybody.pdf?url';
 type Localized = Record<Language, string>;
 
 interface Certificate {
+  id: string;
+  type: 'diploma' | 'participation' | 'course';
   image: ImageMetadata;
   pdf?: string;
   title: Localized;
@@ -23,50 +25,56 @@ interface Certificate {
   date: string;
 }
 
+export const credentialTypes = {
+  diploma: { ar: 'دبلوم تقاني', en: 'Technical diploma' },
+  participation: { ar: 'شهادة مشاركة', en: 'Certificate of participation' },
+  course: { ar: 'شهادة إتمام دورة', en: 'Course completion certificate' },
+} as const;
+
 const packt = { ar: 'Packt', en: 'Packt' };
 const michigan = { ar: 'جامعة ميشيغان', en: 'University of Michigan' };
 
 export const certificates: Certificate[] = [
   {
-    image: diploma,
+    id: 'damascus-diploma', type: 'diploma', image: diploma,
     title: { ar: 'الدبلوم التقاني في هندسة الكمبيوتر – هندسة البرمجيات', en: 'Technical Diploma in Computer Engineering – Software Engineering' },
     label: { ar: 'مصدقة التخرّج', en: 'Graduation Certificate' },
     issuer: { ar: 'جامعة دمشق', en: 'Damascus University' },
     date: '2026-10-19',
   },
   {
-    image: techathon,
+    id: 'techathon-cera', type: 'participation', image: techathon,
     title: { ar: 'شهادة مشاركة في Techathon 2026 عن مشروع CERA', en: 'Techathon 2026 Certificate of Participation – CERA' },
     label: { ar: 'مشاركة في Techathon 2026', en: 'Techathon 2026' },
     issuer: { ar: 'TechTown', en: 'TechTown' },
     date: '2026-10-21',
   },
   {
-    image: modular, pdf: modularPdf,
+    id: 'modular-monoliths', type: 'course', image: modular, pdf: modularPdf,
     title: { ar: 'بناء تطبيقات أحادية معيارية باستخدام .NET 8', en: 'Building Modular Monoliths with .NET 8' },
     label: { ar: 'المعمارية الأحادية المعيارية', en: 'Modular Monoliths' },
     issuer: packt, date: '2026-07-31',
   },
   {
-    image: structures, pdf: structuresPdf,
+    id: 'python-data-structures', type: 'course', image: structures, pdf: structuresPdf,
     title: { ar: 'بنى البيانات في Python', en: 'Python Data Structures' },
     label: { ar: 'بنى البيانات في Python', en: 'Python Data Structures' },
     issuer: michigan, date: '2026-10-13',
   },
   {
-    image: mvc, pdf: mvcPdf,
+    id: 'aspnet-mvc', type: 'course', image: mvc, pdf: mvcPdf,
     title: { ar: 'أساسيات ASP.NET Core MVC وعمليات CRUD', en: 'ASP.NET Core MVC Fundamentals & CRUD Operations' },
     label: { ar: 'أساسيات ASP.NET Core MVC', en: 'ASP.NET Core MVC' },
     issuer: packt, date: '2026-09-27',
   },
   {
-    image: architecture, pdf: architecturePdf,
+    id: 'clean-architecture', type: 'course', image: architecture, pdf: architecturePdf,
     title: { ar: 'مبادئ SOLID والمعمارية النظيفة في ASP.NET Core (الإصدار .NET 5 فأحدث)', en: 'ASP.NET Core - SOLID and Clean Architecture (.NET 5 and Up)' },
     label: { ar: 'المعمارية النظيفة ومبادئ SOLID', en: 'SOLID & Clean Architecture' },
     issuer: packt, date: '2026-03-27',
   },
   {
-    image: python, pdf: pythonPdf,
+    id: 'python-for-everybody', type: 'course', image: python, pdf: pythonPdf,
     title: { ar: 'البرمجة للجميع: البداية مع Python', en: 'Programming for Everybody (Getting Started with Python)' },
     label: { ar: 'مدخل إلى Python', en: 'Getting Started with Python' },
     issuer: michigan, date: '2026-09-22',

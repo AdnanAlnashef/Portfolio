@@ -1,0 +1,133 @@
+---
+import { getImage } from 'astro:assets';
+import portrait from '../assets/portrait/adnan-alnashef.webp';
+import { introduction, profile, type Language } from '../data/profile';
+import { basePath as base, languages, pagePath, type PageId } from '../data/site';
+import { structuredData } from '../lib/structuredData';
+import '../styles/site.css';
+
+interface Props { language: Language; page: PageId; title: string; description: string }
+const { language, page, title, description } = Astro.props;
+const t = introduction[language];
+const arabic = language === 'ar';
+const other = arabic ? 'en' : 'ar';
+const name = profile.name[language];
+const locale = { ar: 'ar_SY', en: 'en_US' };
+const pageUrl = (lang: Language) => new URL(pagePath(lang, page), Astro.site).href;
+const canonical = pageUrl(language);
+const sharePortrait = await getImage({ src: portrait, width: 800, format: 'webp', quality: 86 });
+const imageUrl = new URL(sharePortrait.src, Astro.site).href;
+const schema = structuredData(Astro.site!, language, page, title, description, imageUrl);
+---
+<!doctype html>
+<html lang={language} dir={arabic ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={name} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href={canonical} />
+    {languages.map(lang => <link rel="alternate" hreflang={lang} href={pageUrl(lang)} />)}
+    <link rel="alternate" hreflang="x-default" href={pageUrl('ar')} />
+    <link rel="describedby" type="application/json" href={base + 'profile.json'} />
+    <link rel="describedby" type="text/plain" href={base + 'llms.txt'} title={t.plainText} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:type" content={page === 'home' ? 'profile' : 'website'} />
+    <meta property="og:locale" content={locale[language]} />
+    <meta property="og:locale:alternate" content={locale[other]} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={name} />
+    <meta property="og:image:width" content={String(sharePortrait.attributes.width)} />
+    <meta property="og:image:height" content={String(sharePortrait.attributes.height)} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={name} />
+    <link rel="icon" href={base + 'favicon.svg'} type="image/svg+xml" sizes="any" />
+    <link rel="preload" href={base + 'fonts/Alexandria.ttf'} as="font" type="font/ttf" crossorigin="anonymous" />
+    <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}></script>
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('adnan-theme');
+          if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner shell">
+        <a class="brand" href={pagePath(language)} aria-label={name + ' · ' + t.home}>
+          <img src={base + 'adnan-braces.svg'} width="66" height="44" alt="" />
+        </a>
+        <nav class="controls" aria-label={t.controls}>
+          <a class="language-control" href={pagePath(other, page)} hreflang={other} lang={other}
+            dir={arabic ? 'ltr' : 'rtl'} aria-label={t.switchLanguage}>
+            {arabic ? 'English' : 'العربية'}
+          </a>
+          <span class="control-divider" aria-hidden="true"></span>
+          <button class="theme-control" type="button" data-theme-toggle disabled
+            data-use-dark={t.useDark} data-use-light={t.useLight} aria-label={t.dark} aria-pressed="false">
+            <span class="mode-symbol" aria-hidden="true"></span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main><slot /></main>
+    <footer class="site-footer shell">
+      <small><bdi dir="ltr">© 2026</bdi>{' '}{name}</small>
+      <nav aria-label={arabic ? 'روابط إضافية' : 'More links'}>
+        <a href={page === 'about' ? pagePath(language) : pagePath(language, 'about')}>{page === 'about' ? t.home : t.answers}</a>
+        <a href={base + 'llms-full.txt'}>{t.plainText}</a>
+      </nav>
+    </footer>
+    <script>
+      const root = document.documentElement;
+      const languageLink = document.querySelector<HTMLAnchorElement>('.language-control');
+      if (languageLink) {
+        const keepSection = () => {
+          const hash = location.hash;
+          languageLink.hash = hash && document.getElementById(hash.slice(1)) ? hash : '';
+        };
+        keepSection();
+        window.addEventListener('hashchange', keepSection);
+        languageLink.addEventListener('focus', keepSection);
+        languageLink.addEventListener('pointerdown', keepSection);
+        languageLink.addEventListener('click', keepSection);
+      }
+      const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+      if (button) {
+        const system = matchMedia('(prefers-color-scheme: dark)');
+        let preferred = root.dataset.theme;
+        const display = () => {
+          const dark = preferred ? preferred === 'dark' : system.matches;
+          root.dataset.theme = dark ? 'dark' : 'light';
+          button.setAttribute('aria-pressed', String(dark));
+          button.title = (dark ? button.dataset.useLight : button.dataset.useDark) || '';
+        };
+        display();
+        button.disabled = false;
+        button.addEventListener('click', () => {
+          preferred = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem('adnan-theme', preferred); } catch {}
+          display();
+        });
+        system.addEventListener('change', display);
+        window.addEventListener('storage', event => {
+          if (event.key !== null && event.key !== 'adnan-theme') return;
+          preferred = event.newValue === 'dark' || event.newValue === 'light' ? event.newValue : undefined;
+          display();
+        });
+      }
+    </script>
+  </body>
+</html>

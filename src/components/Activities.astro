@@ -58,7 +58,7 @@ const albums = await Promise.all(activities.map(async (event) => {
           <span class="event-print" data-portrait={photo.image.height > photo.image.width || undefined}
             style={items.length === 1 ? '--photo-ratio: ' + photo.image.width + ' / ' + photo.image.height : undefined}>
             <img src={photo.thumb.src} width={photo.thumb.attributes.width} height={photo.thumb.attributes.height}
-              alt="" loading="lazy" decoding="async" />
+              alt={photo.alt} loading="lazy" decoding="async" />
           </span>
         ))}
       </a>

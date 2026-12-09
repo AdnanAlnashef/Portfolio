@@ -116,8 +116,14 @@ html[lang='en'] .statement { max-inline-size: 28rem; line-height: 1.55; letter-s
   color: var(--muted); font-size: .875rem; font-weight: 470; line-height: 1.55;
 }
 .hero-location svg { flex: none; color: var(--accent); }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1.4rem; margin-block-start: .85rem; }
+.text-link, .site-footer a {
+  display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--accent); font-weight: 560; line-height: 1.6;
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .3em;
+}
+.text-link:hover, .site-footer a:hover { text-decoration-thickness: 2px; }
 .projects-button {
-  margin-block-start: .85rem;
   min-height: 3.15rem;
   display: inline-flex; align-items: center; justify-content: center; gap: 1.05rem;
   border: 0; border-radius: .45rem; padding: .65rem 1.2rem;
@@ -176,13 +182,14 @@ html[lang='en'] .statement { max-inline-size: 28rem; line-height: 1.55; letter-s
   position: relative;
   border-block-start: 1px solid var(--rule);
   padding-block: 1.2rem 1.6rem;
-  text-align: right;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .5rem 1rem;
   color: var(--muted);
 }
 .site-footer::before {
   content: ''; position: absolute; inset-block-start: -1px; right: 0;
   width: 2.3rem; height: 2px; background: var(--accent);
 }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; font-size: .86rem; }
 .site-footer small { font-size: .875rem; font-weight: 460; line-height: 1.65; }
 .site-footer bdi { white-space: nowrap; }
 
@@ -202,7 +209,7 @@ html[lang='en'] .statement { max-inline-size: 28rem; line-height: 1.55; letter-s
   html[lang='en'] .hero-copy h1 { font-size: clamp(1.95rem, 11.7cqi, 4rem); }
   .statement { max-inline-size: 25rem; margin-inline: auto; font-size: 1.14rem; line-height: 1.82; }
   html[lang='en'] .statement { max-inline-size: 23rem; }
-  .hero-location { justify-content: center; }
+  .hero-location, .hero-actions { justify-content: center; }
   .projects-button { min-height: 2.95rem; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -31,7 +31,7 @@ const { language, indexId, items, copy } = Astro.props;
     <a class="gallery-item" href={item.document} data-full={item.image.src}
       data-width={item.image.width} data-height={item.image.height} data-alt={item.alt} data-meta={item.meta}>
       <img src={item.thumb.src} width={item.thumb.attributes.width} height={item.thumb.attributes.height}
-        loading="lazy" decoding="async" alt="" />
+        loading="lazy" decoding="async" alt={item.alt ?? ''} />
       <span class="gallery-item-copy">
         <strong data-item-title><TechnicalText language={language} text={item.title} /></strong>
         {item.subtitle && <small><bdi>{item.subtitle}</bdi></small>}

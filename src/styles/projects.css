@@ -60,7 +60,8 @@
   color: var(--muted); font-size: clamp(1rem, 1.35vw, 1.18rem); line-height: 1.85;
   max-inline-size: 35rem; text-wrap: pretty;
 }
-.project-intro .repository-link { margin-block-start: .35rem; }
+.project-links { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin-block-start: .35rem; }
+.project-directory bdi { min-width: 0; overflow-wrap: anywhere; }
 
 .project-experiment {
   --idle-case: inline-flex; --first-case: none; --second-case: none;

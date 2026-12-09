@@ -6,7 +6,7 @@ interface Props { language: Language }
 const { language } = Astro.props;
 const icons = import.meta.env.BASE_URL.replace(/\/?$/, '/') + 'workflow/';
 ---
-<section class="workflow" aria-labelledby="workflow-title">
+<section id="workflow" class="workflow" aria-labelledby="workflow-title">
   <h2 id="workflow-title">{introduction[language].workflow}</h2>
   <div class="scene" data-workflow>
     <svg class="route" aria-hidden="true" focusable="false">

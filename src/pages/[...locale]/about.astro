@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../../assets/portrait/adnan-alnashef.webp';
+import TechnicalText from '../../components/TechnicalText.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { aboutCopy, getAnswers } from '../../data/answers';
+import { certificates } from '../../data/certificates';
+import { introduction, type Language } from '../../data/profile';
+import { languages, pagePath } from '../../data/site';
+import '../../styles/reading.css';
+
+export function getStaticPaths() {
+  return languages.map(language => ({
+    params: { locale: language === 'ar' ? undefined : language }, props: { language },
+  }));
+}
+
+interface Props { language: Language }
+const { language } = Astro.props;
+const t = introduction[language];
+const copy = aboutCopy[language];
+const entries = getAnswers(language);
+const locale = language === 'ar' ? 'ar-SY-u-nu-arab' : 'en';
+const dates = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const numbers = new Intl.NumberFormat(locale, { minimumIntegerDigits: 2 });
+---
+<SiteLayout {language} page="about" title={copy.title} description={copy.description}>
+  <article class="reader shell">
+    <nav class="crumbs" aria-label={language === 'ar' ? 'مسار الصفحة' : 'Breadcrumb'}>
+      <a href={pagePath(language)}>{t.home}</a><span aria-hidden="true">/</span><span aria-current="page">{t.answers}</span>
+    </nav>
+    <header class="reader-heading about-heading">
+      <div>
+        <p class="eyebrow">{t.answers}</p>
+        <h1>{copy.heading}</h1>
+        <p class="reader-lead"><TechnicalText {language} text={t.role} /> · {t.location}</p>
+      </div>
+      <Image src={portrait} width={280} format="webp" quality={86} alt="" class="about-photo" loading="eager" />
+    </header>
+    <div class="answers-body">
+      <nav class="topic-index" aria-label={copy.index}>
+        <strong>{copy.index}</strong>
+        <ol>
+          {entries.map((entry, i) => <li><a href={'#' + entry.id}>
+            <span aria-hidden="true">{numbers.format(i + 1)}</span>{entry.topic}
+          </a></li>)}
+          <li><a href="#credentials"><span aria-hidden="true">{numbers.format(entries.length + 1)}</span>{copy.records}</a></li>
+        </ol>
+      </nav>
+      <div class="answer-list">
+        {entries.map(entry => (
+          <section id={entry.id} class="answer-block" aria-labelledby={'q-' + entry.id}>
+            <h2 id={'q-' + entry.id}><TechnicalText {language} text={entry.question} /></h2>
+            <p><TechnicalText {language} text={entry.answer} /></p>
+            <ul class="reference-links" role="list">
+              {entry.links.map(link => <li><a href={link.href}><bdi>{link.label}</bdi></a></li>)}
+            </ul>
+          </section>
+        ))}
+        <section id="credentials" class="answer-block" aria-labelledby="record-heading">
+          <h2 id="record-heading">{copy.records}</h2>
+          <ul class="credential-list" role="list">
+            {certificates.map(cert => (
+              <li id={'credential-' + cert.id}>
+                <a href={cert.pdf ?? cert.image.src}>
+                  <span><strong><TechnicalText {language} text={cert.title[language]} /></strong>
+                    <small><bdi>{cert.issuer[language]}</bdi> · <time datetime={cert.date}>{dates.format(new Date(cert.date))}</time></small>
+                  </span>
+                  <span class="document-action">{copy.open}<span aria-hidden="true"> ↗</span></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    </div>
+  </article>
+</SiteLayout>

@@ -116,6 +116,12 @@
   .certificate-card[data-portrait] { width: calc(var(--sheet-width) * .83); }
   .certificate-table::after { inset: .45rem; }
 }
+@container certificates (max-width: 21rem) {
+  .certificates-heading { gap: .4rem; flex-wrap: wrap; justify-content: space-between; }
+  .certificates-rule { display: none; }
+  .certificates-heading h2 { font-size: 1.6rem; }
+  .certificate-open { padding-inline: .5rem; gap: .35rem; font-size: .85rem; }
+}
 @media (prefers-reduced-motion: reduce) {
   .certificate-card:hover .certificate-sheet { transform: none; }
 }
