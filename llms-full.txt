@@ -1,0 +1,345 @@
+# [عدنان الناشف](https://adnan-alnashef.me/) — مطوّر باك إند متخصص في .NET
+
+عدنان الناشف (Adnan Alnashef) مطوّر باك إند في دمشق، سوريا. يبني خدمات وواجهات API باستخدام C# وASP.NET Core، ويصمّم قواعد البيانات ويختبر قواعد العمل.
+
+## الخبرة المهنية
+
+[وزارة الأشغال العامة والإسكان](https://www.mopwh.gov.sy/ar) · 2026-08 – حتى الآن
+[مسار العمل](https://adnan-alnashef.me/#workflow) — التحليل، التصميم، التنفيذ، الاختبار، النشر
+
+## المشاريع
+
+### [Ride Above Clouds](https://adnan-alnashef.me/projects/ride-above-clouds/)
+
+منصّة لرحلات الدراجات الهوائية، من طلب الانضمام إلى تقييم الرحلة بعد العودة.
+ASP.NET Core، SignalR
+يختار الدرّاج رحلة ويطلب الانضمام إليها. عند الدفع من باقة، يحدّد رصيد الرحلات ومدة صلاحية الباقة ما إذا كان يمكن تسجيل الاشتراك.
+
+متى تُخصم رحلة من الباقة؟
+تتحقق خدمة الاشتراك من بيانات الطلب ثم تبحث عن باقة الدرّاج. يجب أن تكون المدة المتبقية ورصيد الرحلات أكبر من صفر. عند قبول الطلب تخصم الخدمة رحلة واحدة، وتحدّث الباقة، ثم تسجّل الاشتراك. وتستخدم المنصّة SignalR لإرسال إشعارات إلى مستخدم بعينه أو إلى جميع المستخدمين.
+
+**مثال توضيحي** — هل تسمح الباقة بالانضمام إلى الرحلة؟
+رصيد الباقة · ٢. اختر رصيد الباقة لتجرّب طلب الانضمام.
+- في الباقة رحلتان — انضمّ الدرّاج إلى الرحلة. (رصيد الباقة · ١)
+- الرصيد صفر — تعذّر الانضمام. نفد رصيد الباقة. (رصيد الباقة · ٠)
+
+[GitHub](https://github.com/AdnanAlnashef/RideAboveClouds.RAC.Clean.Private) · [تسجيل الاشتراك وفحص الباقة](https://github.com/AdnanAlnashef/RideAboveClouds.RAC.Clean.Private/blob/private/Adnan/RideAboveClouds.RAC.Application/Services/SubscriptionTripService.cs) · [إرسال الإشعارات عبر SignalR](https://github.com/AdnanAlnashef/RideAboveClouds.RAC.Clean.Private/blob/private/Adnan/RideAboveClouds.RAC.Api/Services/NotificationHubService.cs)
+
+### [نظام إدارة المستشفى](https://adnan-alnashef.me/projects/hospital-management/)
+
+لكلّ علاج سجلّ يربط المريض بطبيبه، ويوثّق تاريخ العلاج وتكلفته.
+ASP.NET Core، SQL Server
+تدير واجهة النظام بيانات الأطباء والمرضى والأقسام والعلاجات. وعند إعداد تقرير، يختلف ما يحتاج القارئ إلى معرفته بحسب مكان تقديم العلاج.
+
+لماذا يوجد تقريران للعلاج؟
+توفّر الواجهة مسارًا للعلاج الداخلي وآخر للعلاج الخارجي. تجمع خدمة التقارير اسم المريض واسم الطبيب وتاريخ العلاج وتكلفته في الحالتين. يحدّد التقرير الداخلي القسم الذي تلقّى فيه المريض العلاج، بينما يضيف التقرير الخارجي وصف العلاج والملاحظات.
+
+**مثال توضيحي** — كيف يتغيّر التقرير حسب نوع العلاج؟
+حقول التقرير · ٤. يشترك التقريران في المريض والطبيب والتاريخ والتكلفة.
+- علاج داخلي — يُضاف اسم القسم إلى تقرير العلاج الداخلي. (حقول التقرير · ٥)
+- علاج خارجي — يُضاف وصف العلاج والملاحظات إلى التقرير الخارجي. (حقول التقرير · ٦)
+
+[GitHub](https://github.com/AdnanAlnashef/HospitalManagementSystem.Clean) · [مسارات واجهة التقارير](https://github.com/AdnanAlnashef/HospitalManagementSystem.Clean/blob/master/HospitalManagementSystem.Api/Controllers/ReportController.cs) · [تجميع الحقول في كل تقرير](https://github.com/AdnanAlnashef/HospitalManagementSystem.Clean/blob/master/HospitalManagementSystem.Application/Service/ReportService.cs)
+
+### [نظام إدارة المستودع](https://adnan-alnashef.me/projects/warehouse-management/)
+
+نظام يربط فواتير البيع بحركة المخزون ويحدّث الكميات عند البيع.
+C#، Windows Forms
+يربط تطبيق سطح المكتب شاشة البيع بالمستودع. عند إعداد الفاتورة، تُمرّر الشاشة معرّف كل منتج والكمية المطلوبة إلى خدمة المخزون.
+
+كيف يتعامل النظام مع طلب يتجاوز المخزون؟
+ترفض الخدمة الكمية الصفرية أو السالبة أولًا. ثم تقارن الطلب بالرصيد المسجّل للمنتج. إذا تجاوز الطلب الرصيد، تُعرض رسالة وتبقى كمية هذا المنتج كما هي. إذا توفرت الكمية، تخصمها الخدمة وتحدّث سجل المنتج.
+
+**مثال توضيحي** — هل يكفي المخزون لتلبية الطلب؟
+القطع المتاحة · ٤. على الرفّ أربع قطع. اختر الكمية المطلوبة.
+- طلب قطعتين — صُرفت قطعتان من المخزون. (القطع المتاحة · ٢)
+- طلب ستّ قطع — الكمية المطلوبة تتجاوز المتاح. بقيت القطع الأربع على الرفّ. (القطع المتاحة · ٤)
+
+[GitHub](https://github.com/AdnanAlnashef/WareHouse) · [ربط شاشة البيع بالفاتورة](https://github.com/AdnanAlnashef/WareHouse/blob/master/WareHouse/Design/Main/frm_pos.cs) · [التحقق من الكمية وخصمها](https://github.com/AdnanAlnashef/WareHouse/blob/master/WareHouse/Services/InventoryService.cs)
+
+## المهارات التقنية
+
+### [خدمات الباك إند](https://adnan-alnashef.me/#skill-backend)
+أستخدم حقن التبعيات في خدمات .NET وأعالج الاستثناءات مركزيًا.
+C#، ASP.NET Core، Web API، MVC، SignalR، ASP.NET Core Identity، JWT، Middleware، async/await
+
+### [قواعد البيانات](https://adnan-alnashef.me/#skill-database)
+أصمّم الجداول والعلاقات وأكتب الاستعلامات والإجراءات المخزّنة.
+SQL Server، Oracle Database، MySQL، ERD، Entity Framework Core، LINQ، ADO.NET
+
+### [تصميم الأنظمة](https://adnan-alnashef.me/#skill-design)
+أحوّل المتطلّبات إلى حالات استخدام وأحدّد مسؤولية كل وحدة برمجية.
+Clean Architecture، Modular Monolith، Vertical Slice Architecture، CQRS، SOLID، Clean Code
+
+### [واجهات الويب](https://adnan-alnashef.me/#skill-web)
+أربط النماذج ببيانات التطبيق وأساعد المستخدم على تصحيح أخطاء الإدخال.
+Razor Pages، Blazor، HTML، CSS، JavaScript، Bootstrap، View Models
+
+### [الاختبار وإدارة الشيفرة](https://adnan-alnashef.me/#skill-testing)
+أختبر قواعد العمل واستجابات الواجهات، وأتتبّع تغييرات الشيفرة.
+xUnit، Postman، Scalar، OpenAPI / Swagger، Git، GitHub
+
+### [النشر والتشغيل](https://adnan-alnashef.me/#skill-deploy)
+أُهيّئ خوادم التطبيقات واتصالات قواعد البيانات وشهادات التشفير.
+Windows Server، IIS، Docker، TLS / HTTPS، Visual Studio
+
+## [التعليم](https://adnan-alnashef.me/#education)
+
+- متخرّج — هندسة البرمجيات · جامعة دمشق · المعهد التقاني للحاسوب
+- طالب — تقنيات الحاسوب · الكلية التطبيقية · جامعة دمشق
+- طالب — تقانة المعلومات (BAIT) · الجامعة الافتراضية السورية · نظم المعلومات وشبكات المعطيات (ISDN)
+
+## [سجل الشهادات](https://adnan-alnashef.me/about/#credentials)
+
+- [الدبلوم التقاني في هندسة الكمبيوتر – هندسة البرمجيات](https://adnan-alnashef.me/about/#credential-damascus-diploma) · دبلوم تقاني · جامعة دمشق · 2026-10-19 · [فتح الوثيقة](https://adnan-alnashef.me/_astro/damascus-diploma.BiYbIFPx.webp)
+- [شهادة مشاركة في Techathon 2026 عن مشروع CERA](https://adnan-alnashef.me/about/#credential-techathon-cera) · شهادة مشاركة · TechTown · 2026-10-21 · [فتح الوثيقة](https://adnan-alnashef.me/_astro/techathon-2026.UV5Rf1Xa.webp)
+- [بناء تطبيقات أحادية معيارية باستخدام .NET 8](https://adnan-alnashef.me/about/#credential-modular-monoliths) · شهادة إتمام دورة · Packt · 2026-07-31 · [فتح الوثيقة](https://adnan-alnashef.me/_astro/modular-monoliths.zUqSZT2o.pdf)
+- [بنى البيانات في Python](https://adnan-alnashef.me/about/#credential-python-data-structures) · شهادة إتمام دورة · جامعة ميشيغان · 2026-10-13 · [فتح الوثيقة](https://adnan-alnashef.me/_astro/python-data-structures.4XQM4o3q.pdf)
+- [أساسيات ASP.NET Core MVC وعمليات CRUD](https://adnan-alnashef.me/about/#credential-aspnet-mvc) · شهادة إتمام دورة · Packt · 2026-09-27 · [فتح الوثيقة](https://adnan-alnashef.me/_astro/aspnet-mvc.BWgvOzQg.pdf)
+- [مبادئ SOLID والمعمارية النظيفة في ASP.NET Core (الإصدار .NET 5 فأحدث)](https://adnan-alnashef.me/about/#credential-clean-architecture) · شهادة إتمام دورة · Packt · 2026-03-27 · [فتح الوثيقة](https://adnan-alnashef.me/_astro/clean-architecture.LU_tapR1.pdf)
+- [البرمجة للجميع: البداية مع Python](https://adnan-alnashef.me/about/#credential-python-for-everybody) · شهادة إتمام دورة · جامعة ميشيغان · 2026-09-22 · [فتح الوثيقة](https://adnan-alnashef.me/_astro/python-for-everybody.7Y33gVPI.pdf)
+
+## الأنشطة والفعاليات
+
+### [تيكاثون ٢٠٢٦](https://adnan-alnashef.me/#techathon-2026)
+2026-10 · كفرسوسة، دمشق
+عملتُ مع فريقي على مشروع CERA في هاكاثون نظّمته تيك تاون. خُصّصت خمسة أيام لبناء نماذج أولية في الأمن السيبراني والسلامة واستمرارية العمل، ضمن تحديات شملت كشف رسائل التصيّد بالعربية وإيصال الإنذارات المبكرة عند ضعف الاتصال.
+[برنامج الفعالية](https://techtown.sy/events/securetown-hackathon)
+- [تسليم شهادات المشاركة](https://adnan-alnashef.me/_astro/ceremony.5bWa-9jA.jpg) — صورة جماعية أمام شعار تيكاثون، يحمل فيها المشاركون شهاداتهم.
+- [شهادة المشاركة عن مشروع CERA](https://adnan-alnashef.me/_astro/certificate-portrait.BGXDVGRl.jpg) — أحمل شهادة المشاركة بجانب لوحة تيك تاون في دمشق.
+- [لقاء على هامش تيكاثون](https://adnan-alnashef.me/_astro/conversation.DgG1Qx9X.jpg) — صورة تجمعني بأحد الحاضرين على هامش الهاكاثون.
+
+### [معرض TEXPO للتكنولوجيا والابتكار](https://adnan-alnashef.me/#texpo)
+مدينة المعارض، دمشق
+زرتُ معرض TEXPO في مدينة المعارض بدمشق، حيث عرضت شركات محلية ودولية حلولها في الاتصالات والتحوّل الرقمي.
+[عن المعرض لدى سانا](https://sana.sy/economy/syrian-economy/2600753/)
+- [من زيارتي لمعرض TEXPO](https://adnan-alnashef.me/_astro/damascus-visit.d-Oys_3_.png) — أرتدي بطاقة زائر وحقيبة ظهر أمام لوحة الشركات المشاركة في معرض TEXPO بدمشق.
+
+### [معرض سيريا هايتك](https://adnan-alnashef.me/#hitech)
+مدينة المعارض، دمشق
+من زيارتي لمعرض «سيريا هايتك» لتكنولوجيا المعلومات والاتصالات في مدينة المعارض بدمشق، حيث عرضت الشركات تطبيقات عملية في الحوسبة السحابية وإدارة الشبكات وأمن المعلومات.
+[عن المعرض لدى سانا](https://sana.sy/locals/2464841/)
+- [من زيارتي لمعرض سيريا هايتك](https://adnan-alnashef.me/_astro/damascus-visit.CT6vFeGg.png) — أقف مرتديًا بطاقة الزائر تحت شعار هواوي في معرض سيريا هايتك بدمشق.
+
+## [طرق التواصل](https://adnan-alnashef.me/#contact)
+
+- البريد الإلكتروني — [adnanalnachef@gmail.com](mailto:adnanalnachef@gmail.com)
+- GitHub — [@AdnanAlnashef](https://github.com/AdnanAlnashef)
+- LinkedIn — [in/adnan-alnashef](https://www.linkedin.com/in/adnan-alnashef/)
+- تيليغرام — [@Adnan_Alnashef](https://t.me/Adnan_Alnashef)
+
+## [أسئلة وأجوبة](https://adnan-alnashef.me/about/)
+
+### [من هو عدنان الناشف؟](https://adnan-alnashef.me/about/#overview)
+
+عدنان الناشف (Adnan Alnashef) مطوّر باك إند في دمشق، سوريا. يبني خدمات وواجهات API باستخدام C# وASP.NET Core، ويصمّم قواعد البيانات ويختبر قواعد العمل.
+
+### [أين يعمل عدنان الناشف ومنذ متى؟](https://adnan-alnashef.me/about/#employment)
+
+يعمل عدنان الناشف في وزارة الأشغال العامة والإسكان منذ أغسطس ٢٠٢٦.
+
+### [ما أبرز المشاريع التي طوّرها؟](https://adnan-alnashef.me/about/#software)
+
+طوّر عدنان منصّة Ride Above Clouds لرحلات الدراجات، ونظامًا لإدارة المستشفى وإعداد تقارير العلاج، وتطبيقًا مكتبيًا يربط فواتير البيع بمخزون المستودع.
+
+### [ما التقنيات التي يستخدمها في تطوير الباك إند؟](https://adnan-alnashef.me/about/#stack)
+
+يستخدم عدنان C# وASP.NET Core لتطوير واجهات Web API، وSignalR للإشعارات الفورية. يتعامل مع SQL Server وOracle Database وMySQL، ويستخدم Entity Framework Core وLINQ وADO.NET للوصول إلى البيانات.
+
+### [كيف ينتقل من المتطلّبات إلى نظام يعمل؟](https://adnan-alnashef.me/about/#approach)
+
+يمرّ عمل عدنان بمراحل التحليل، التصميم، التنفيذ، الاختبار، النشر. يحوّل المتطلّبات إلى حالات استخدام، ويحدّد مسؤولية كل وحدة، ثم يختبر قواعد العمل واستجابات الواجهات قبل النشر.
+
+### [ما المؤهل الذي حصل عليه من جامعة دمشق؟](https://adnan-alnashef.me/about/#diploma)
+
+تخرّج عدنان في المعهد التقاني للحاسوب بجامعة دمشق وحصل على الدبلوم التقاني في هندسة الكمبيوتر، اختصاص هندسة البرمجيات.
+
+### [ماذا يدرس حاليًا؟](https://adnan-alnashef.me/about/#studies)
+
+يدرس عدنان تقنيات الحاسوب في الكلية التطبيقية بجامعة دمشق، وتقانة المعلومات (BAIT) في الجامعة الافتراضية السورية ضمن اختصاص نظم المعلومات وشبكات المعطيات (ISDN).
+
+### [ما الدورات التي أتمّها عدنان؟](https://adnan-alnashef.me/about/#courses)
+
+أتمّ عدنان عبر Coursera دورات من Packt في المعمارية الأحادية المعيارية، وASP.NET Core MVC، ومبادئ SOLID والمعمارية النظيفة. وأتمّ دورتين من جامعة ميشيغان في أساسيات Python وبنى البيانات.
+
+### [ما دور عدنان في تيكاثون ٢٠٢٦؟](https://adnan-alnashef.me/about/#events)
+
+عمل عدنان مع فريقه على مشروع CERA في هاكاثون نظّمته TechTown في كفرسوسة بدمشق في تشرين الأول ٢٠٢٦، وحصل على شهادة مشاركة. كما زار معرضَي TEXPO وسيريا هايتك في مدينة المعارض بدمشق.
+
+### [كيف يمكن التواصل مع عدنان الناشف؟](https://adnan-alnashef.me/about/#reach)
+
+يمكن مراسلة عدنان عبر البريد الإلكتروني adnanalnachef@gmail.com أو عبر LinkedIn وتيليغرام. تتوفر مستودعاته العامة على GitHub.
+
+---
+
+# [Adnan Alnashef](https://adnan-alnashef.me/en/) — .NET Backend Developer
+
+Adnan Alnashef (عدنان الناشف) is a .NET backend developer in Damascus, Syria. He builds APIs with C# and ASP.NET Core, designs databases and tests business rules.
+
+## Professional experience
+
+[Ministry of Public Works and Housing](https://www.mopwh.gov.sy/ar) · 2026-08 – Present
+[Workflow](https://adnan-alnashef.me/en/#workflow) — Analysis, Design, Implementation, Testing, Deployment
+
+## Projects
+
+### [Ride Above Clouds](https://adnan-alnashef.me/en/projects/ride-above-clouds/)
+
+A platform where cyclists can request to join rides and review them when they return.
+ASP.NET Core, SignalR
+A cyclist chooses a ride and requests a place. When the cyclist uses a pass, both the remaining time on the pass and the number of ride credits determine whether the booking can go ahead.
+
+When does the pass lose a ride credit?
+The subscription service validates the request and looks up the rider’s pass. Both the remaining days and the ride balance must be positive. The service deducts one credit, saves the updated pass and records the booking. A separate SignalR service can send notifications to an individual user or broadcast them to everyone.
+
+**Worked example** — Can the cyclist join this ride?
+Ride credits · 2. Choose a balance to try joining the ride.
+- Two rides left — The cyclist joined the ride. (Ride credits · 1)
+- No rides left — The cyclist could not join. The pass has no rides left. (Ride credits · 0)
+
+[GitHub](https://github.com/AdnanAlnashef/RideAboveClouds.RAC.Clean.Private) · [Booking and pass validation](https://github.com/AdnanAlnashef/RideAboveClouds.RAC.Clean.Private/blob/private/Adnan/RideAboveClouds.RAC.Application/Services/SubscriptionTripService.cs) · [SignalR notifications](https://github.com/AdnanAlnashef/RideAboveClouds.RAC.Clean.Private/blob/private/Adnan/RideAboveClouds.RAC.Api/Services/NotificationHubService.cs)
+
+### [Hospital Management System](https://adnan-alnashef.me/en/projects/hospital-management/)
+
+Each treatment record connects a patient to their doctor and records the date and cost of care.
+ASP.NET Core, SQL Server
+The API manages doctors, patients, departments and treatments. A report needs to identify the people involved and the care provided, but the useful details depend on where treatment took place.
+
+Why are there two treatment reports?
+The API exposes separate endpoints for inpatient and outpatient care. The reporting service includes the patient’s name, doctor’s name, date and cost in both reports. The inpatient report identifies the department. The outpatient report adds the treatment description and notes.
+
+**Worked example** — How does the treatment report change?
+Report fields · 4. Both reports include the patient, doctor, date and cost.
+- Inpatient — The inpatient report adds the department name. (Report fields · 5)
+- Outpatient — The outpatient report adds the treatment description and notes. (Report fields · 6)
+
+[GitHub](https://github.com/AdnanAlnashef/HospitalManagementSystem.Clean) · [Report endpoints](https://github.com/AdnanAlnashef/HospitalManagementSystem.Clean/blob/master/HospitalManagementSystem.Api/Controllers/ReportController.cs) · [How report fields are assembled](https://github.com/AdnanAlnashef/HospitalManagementSystem.Clean/blob/master/HospitalManagementSystem.Application/Service/ReportService.cs)
+
+### [Warehouse Management System](https://adnan-alnashef.me/en/projects/warehouse-management/)
+
+A desktop system that links sales invoices to inventory and updates stock as goods are sold.
+C#, Windows Forms
+This desktop application connects the point of sale to warehouse stock. When preparing an invoice, the sales form passes the product ID and requested quantity for each line to the inventory service.
+
+What happens if an order exceeds available stock?
+The service rejects zero and negative quantities before checking the product balance. If the order exceeds that balance, it displays a warning and leaves the product quantity unchanged. Otherwise, it deducts the requested units and updates the product record.
+
+**Worked example** — Is there enough stock for the order?
+Units in stock · 4. There are four units on the shelf. Choose an order quantity.
+- Order two — Two units were taken from stock. (Units in stock · 2)
+- Order six — The order exceeds available stock. All four units stay on the shelf. (Units in stock · 4)
+
+[GitHub](https://github.com/AdnanAlnashef/WareHouse) · [Point of sale and invoicing](https://github.com/AdnanAlnashef/WareHouse/blob/master/WareHouse/Design/Main/frm_pos.cs) · [Stock validation and deduction](https://github.com/AdnanAlnashef/WareHouse/blob/master/WareHouse/Services/InventoryService.cs)
+
+## Technical Skills
+
+### [Backend Services](https://adnan-alnashef.me/en/#skill-backend)
+I use dependency injection in .NET services and handle exceptions centrally.
+C#, ASP.NET Core, Web API, MVC, SignalR, ASP.NET Core Identity, JWT, Middleware, async/await
+
+### [Databases](https://adnan-alnashef.me/en/#skill-database)
+I model relationships and write queries and stored procedures.
+SQL Server, Oracle Database, MySQL, ERD, Entity Framework Core, LINQ, ADO.NET
+
+### [Systems Design](https://adnan-alnashef.me/en/#skill-design)
+I turn requirements into use cases and define what each module owns.
+Clean Architecture, Modular Monolith, Vertical Slice Architecture, CQRS, SOLID, Clean Code
+
+### [Web Interfaces](https://adnan-alnashef.me/en/#skill-web)
+I connect forms to application data and help users correct input errors.
+Razor Pages, Blazor, HTML, CSS, JavaScript, Bootstrap, View Models
+
+### [Testing & Version Control](https://adnan-alnashef.me/en/#skill-testing)
+I test business rules and API responses and track changes in Git.
+xUnit, Postman, Scalar, OpenAPI / Swagger, Git, GitHub
+
+### [Deployment & Hosting](https://adnan-alnashef.me/en/#skill-deploy)
+I configure application servers, database connections and TLS certificates.
+Windows Server, IIS, Docker, TLS / HTTPS, Visual Studio
+
+## [Education](https://adnan-alnashef.me/en/#education)
+
+- Graduate — Software Engineering · Damascus University · Computer Technical Institute
+- Student — Computer Technologies · Faculty of Applied Sciences · Damascus University
+- Student — Information Technology (BAIT) · Syrian Virtual University · Information Systems and Data Networks (ISDN)
+
+## [Certificate record](https://adnan-alnashef.me/en/about/#credentials)
+
+- [Technical Diploma in Computer Engineering – Software Engineering](https://adnan-alnashef.me/en/about/#credential-damascus-diploma) · Technical diploma · Damascus University · 2026-10-19 · [Open document](https://adnan-alnashef.me/_astro/damascus-diploma.BiYbIFPx.webp)
+- [Techathon 2026 Certificate of Participation – CERA](https://adnan-alnashef.me/en/about/#credential-techathon-cera) · Certificate of participation · TechTown · 2026-10-21 · [Open document](https://adnan-alnashef.me/_astro/techathon-2026.UV5Rf1Xa.webp)
+- [Building Modular Monoliths with .NET 8](https://adnan-alnashef.me/en/about/#credential-modular-monoliths) · Course completion certificate · Packt · 2026-07-31 · [Open document](https://adnan-alnashef.me/_astro/modular-monoliths.zUqSZT2o.pdf)
+- [Python Data Structures](https://adnan-alnashef.me/en/about/#credential-python-data-structures) · Course completion certificate · University of Michigan · 2026-10-13 · [Open document](https://adnan-alnashef.me/_astro/python-data-structures.4XQM4o3q.pdf)
+- [ASP.NET Core MVC Fundamentals & CRUD Operations](https://adnan-alnashef.me/en/about/#credential-aspnet-mvc) · Course completion certificate · Packt · 2026-09-27 · [Open document](https://adnan-alnashef.me/_astro/aspnet-mvc.BWgvOzQg.pdf)
+- [ASP.NET Core - SOLID and Clean Architecture (.NET 5 and Up)](https://adnan-alnashef.me/en/about/#credential-clean-architecture) · Course completion certificate · Packt · 2026-03-27 · [Open document](https://adnan-alnashef.me/_astro/clean-architecture.LU_tapR1.pdf)
+- [Programming for Everybody (Getting Started with Python)](https://adnan-alnashef.me/en/about/#credential-python-for-everybody) · Course completion certificate · University of Michigan · 2026-09-22 · [Open document](https://adnan-alnashef.me/_astro/python-for-everybody.7Y33gVPI.pdf)
+
+## Activities & Events
+
+### [Techathon 2026](https://adnan-alnashef.me/en/#techathon-2026)
+2026-10 · Kafr Sousa, Damascus
+I worked with my team on CERA at TechTown’s hackathon. Teams had five days to prototype solutions for cybersecurity, safety and business continuity. The challenges ranged from spotting phishing messages in Arabic to delivering early warnings over unreliable networks.
+[Event program](https://techtown.sy/events/securetown-hackathon)
+- [Receiving our certificates](https://adnan-alnashef.me/_astro/ceremony.5bWa-9jA.jpg) — A group photo in front of the Techathon logo, with participants holding their certificates.
+- [My certificate for CERA](https://adnan-alnashef.me/_astro/certificate-portrait.BGXDVGRl.jpg) — Holding my participation certificate beside the TechTown plaque in Damascus.
+- [A moment at Techathon](https://adnan-alnashef.me/_astro/conversation.DgG1Qx9X.jpg) — Standing beside a fellow attendee at Techathon.
+
+### [TEXPO Technology & Innovation Exhibition](https://adnan-alnashef.me/en/#texpo)
+Damascus Fairgrounds
+I visited TEXPO at the Damascus Fairgrounds, where local and international companies showcased their work in telecommunications and digital transformation.
+[About TEXPO on SANA](https://sana.sy/en/economic/2349210/)
+- [My visit to TEXPO](https://adnan-alnashef.me/_astro/damascus-visit.d-Oys_3_.png) — Wearing my visitor badge and backpack in front of the sponsor wall at TEXPO in Damascus.
+
+### [Syria HiTech Exhibition](https://adnan-alnashef.me/en/#hitech)
+Damascus Fairgrounds
+I visited Syria HiTech, an information and communications technology exhibition at the Damascus Fairgrounds, where companies demonstrated practical applications in cloud computing, network management and information security.
+[About Syria HiTech on SANA](https://sana.sy/en/syria/2313413/)
+- [My visit to Syria HiTech](https://adnan-alnashef.me/_astro/damascus-visit.CT6vFeGg.png) — Wearing my visitor badge beneath the Huawei logo at Syria HiTech in Damascus.
+
+## [Contact links](https://adnan-alnashef.me/en/#contact)
+
+- Email — [adnanalnachef@gmail.com](mailto:adnanalnachef@gmail.com)
+- GitHub — [@AdnanAlnashef](https://github.com/AdnanAlnashef)
+- LinkedIn — [in/adnan-alnashef](https://www.linkedin.com/in/adnan-alnashef/)
+- Telegram — [@Adnan_Alnashef](https://t.me/Adnan_Alnashef)
+
+## [Questions & answers](https://adnan-alnashef.me/en/about/)
+
+### [Who is Adnan Alnashef?](https://adnan-alnashef.me/en/about/#overview)
+
+Adnan Alnashef (عدنان الناشف) is a .NET backend developer in Damascus, Syria. He builds APIs with C# and ASP.NET Core, designs databases and tests business rules.
+
+### [Where does Adnan Alnashef work?](https://adnan-alnashef.me/en/about/#employment)
+
+Adnan Alnashef has worked at the Ministry of Public Works and Housing since August 2026.
+
+### [What software has he built?](https://adnan-alnashef.me/en/about/#software)
+
+Adnan built Ride Above Clouds for cycling trips, a hospital management system for treatment records and reporting, and a desktop warehouse application that updates stock as goods are sold.
+
+### [Which technologies does he use for backend development?](https://adnan-alnashef.me/en/about/#stack)
+
+Adnan develops web APIs with C# and ASP.NET Core and uses SignalR for real-time notifications. He works with SQL Server, Oracle Database and MySQL, and uses Entity Framework Core, LINQ and ADO.NET for data access.
+
+### [How does he take a system from requirements to deployment?](https://adnan-alnashef.me/en/about/#approach)
+
+Adnan’s workflow covers analysis, design, implementation, testing and deployment. He turns requirements into use cases, defines what each module owns and tests business rules and API responses before deployment.
+
+### [Which qualification did he earn at Damascus University?](https://adnan-alnashef.me/en/about/#diploma)
+
+Adnan graduated from the Computer Technical Institute at Damascus University with a Technical Diploma in Computer Engineering, specializing in Software Engineering.
+
+### [What is he currently studying?](https://adnan-alnashef.me/en/about/#studies)
+
+Adnan is studying Computer Technologies at the Faculty of Applied Sciences at Damascus University and Information Technology (BAIT) at the Syrian Virtual University, with a focus on Information Systems and Data Networks (ISDN).
+
+### [Which courses has Adnan completed?](https://adnan-alnashef.me/en/about/#courses)
+
+Adnan completed Packt courses on modular monoliths, ASP.NET Core MVC, SOLID principles and Clean Architecture through Coursera. He also completed two University of Michigan courses on Python fundamentals and data structures.
+
+### [What did Adnan do at Techathon 2026?](https://adnan-alnashef.me/en/about/#events)
+
+Adnan worked with his team on CERA at TechTown’s October 2026 hackathon in Kafr Sousa, Damascus, and received a certificate of participation. He also visited TEXPO and Syria HiTech at the Damascus Fairgrounds.
+
+### [How can I contact Adnan Alnashef?](https://adnan-alnashef.me/en/about/#reach)
+
+Email Adnan at adnanalnachef@gmail.com or reach him on LinkedIn or Telegram. His public code repositories are on GitHub.

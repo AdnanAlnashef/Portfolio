@@ -1,0 +1,25 @@
+# Adnan Alnashef | عدنان الناشف
+
+> Adnan Alnashef (عدنان الناشف) is a .NET backend developer in Damascus, Syria. He builds APIs with C# and ASP.NET Core, designs databases and tests business rules.
+> عدنان الناشف (Adnan Alnashef) مطوّر باك إند في دمشق، سوريا. يبني خدمات وواجهات API باستخدام C# وASP.NET Core، ويصمّم قواعد البيانات ويختبر قواعد العمل.
+
+## العربية
+
+- [عدنان الناشف | مطوّر باك إند متخصص في .NET](https://adnan-alnashef.me/)
+- [عن عدنان الناشف | الخبرة والمشاريع والدراسة](https://adnan-alnashef.me/about/)
+- [Ride Above Clouds](https://adnan-alnashef.me/projects/ride-above-clouds/) — منصّة لرحلات الدراجات الهوائية، من طلب الانضمام إلى تقييم الرحلة بعد العودة.
+- [نظام إدارة المستشفى](https://adnan-alnashef.me/projects/hospital-management/) — لكلّ علاج سجلّ يربط المريض بطبيبه، ويوثّق تاريخ العلاج وتكلفته.
+- [نظام إدارة المستودع](https://adnan-alnashef.me/projects/warehouse-management/) — نظام يربط فواتير البيع بحركة المخزون ويحدّث الكميات عند البيع.
+
+## English
+
+- [Adnan Alnashef | .NET Backend Developer](https://adnan-alnashef.me/en/)
+- [About Adnan Alnashef | Experience, projects and education](https://adnan-alnashef.me/en/about/)
+- [Ride Above Clouds](https://adnan-alnashef.me/en/projects/ride-above-clouds/) — A platform where cyclists can request to join rides and review them when they return.
+- [Hospital Management System](https://adnan-alnashef.me/en/projects/hospital-management/) — Each treatment record connects a patient to their doctor and records the date and cost of care.
+- [Warehouse Management System](https://adnan-alnashef.me/en/projects/warehouse-management/) — A desktop system that links sales invoices to inventory and updates stock as goods are sold.
+
+## Full profile | الملف الكامل
+
+- [Bilingual text | النص بالعربية والإنجليزية](https://adnan-alnashef.me/llms-full.txt)
+- [Public portfolio data | بيانات الملف العام](https://adnan-alnashef.me/profile.json)

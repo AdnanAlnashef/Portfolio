@@ -1,5 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://adnan-alnashef.me/</loc></url>
-  <url><loc>https://adnan-alnashef.me/en/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://adnan-alnashef.me/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://adnan-alnashef.me/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://adnan-alnashef.me/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adnan-alnashef.me/" />
+  </url>
+  <url>
+    <loc>https://adnan-alnashef.me/en/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://adnan-alnashef.me/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://adnan-alnashef.me/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adnan-alnashef.me/" />
+  </url>
+  <url>
+    <loc>https://adnan-alnashef.me/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://adnan-alnashef.me/about/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://adnan-alnashef.me/en/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adnan-alnashef.me/about/" />
+  </url>
+  <url>
+    <loc>https://adnan-alnashef.me/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://adnan-alnashef.me/about/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://adnan-alnashef.me/en/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adnan-alnashef.me/about/" />
+  </url>
+  <url>
+    <loc>https://adnan-alnashef.me/projects/ride-above-clouds/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://adnan-alnashef.me/projects/ride-above-clouds/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://adnan-alnashef.me/en/projects/ride-above-clouds/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adnan-alnashef.me/projects/ride-above-clouds/" />
+  </url>
+  <url>
+    <loc>https://adnan-alnashef.me/en/projects/ride-above-clouds/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://adnan-alnashef.me/projects/ride-above-clouds/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://adnan-alnashef.me/en/projects/ride-above-clouds/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adnan-alnashef.me/projects/ride-above-clouds/" />
+  </url>
+  <url>
+    <loc>https://adnan-alnashef.me/projects/hospital-management/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://adnan-alnashef.me/projects/hospital-management/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://adnan-alnashef.me/en/projects/hospital-management/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adnan-alnashef.me/projects/hospital-management/" />
+  </url>
+  <url>
+    <loc>https://adnan-alnashef.me/en/projects/hospital-management/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://adnan-alnashef.me/projects/hospital-management/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://adnan-alnashef.me/en/projects/hospital-management/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adnan-alnashef.me/projects/hospital-management/" />
+  </url>
+  <url>
+    <loc>https://adnan-alnashef.me/projects/warehouse-management/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://adnan-alnashef.me/projects/warehouse-management/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://adnan-alnashef.me/en/projects/warehouse-management/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adnan-alnashef.me/projects/warehouse-management/" />
+  </url>
+  <url>
+    <loc>https://adnan-alnashef.me/en/projects/warehouse-management/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://adnan-alnashef.me/projects/warehouse-management/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://adnan-alnashef.me/en/projects/warehouse-management/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://adnan-alnashef.me/projects/warehouse-management/" />
+  </url>
 </urlset>
